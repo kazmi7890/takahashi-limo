@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 64" width="336" height="64" role="img" aria-labelledby="tlLogoTitle">
+  <title id="tlLogoTitle">Takahashi Limousine</title>
+  <!-- Architectural TL crest — razor-thin fine-line frame -->
+  <g fill="none" stroke="#A98761" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M10 2 H54 L62 10 V54 L54 62 H10 L2 54 V10 Z" stroke-width="1.3"/>
+    <path d="M13.5 6.5 H50.5 L57.5 13.5 V50.5 L50.5 57.5 H13.5 L6.5 50.5 V13.5 Z" stroke-width="0.7" stroke-opacity="0.4"/>
+    <!-- Shared-stem T + L monogram -->
+    <path d="M16 19 H46 M31 19 V45 M31 45 H48" stroke-width="1.7"/>
+  </g>
+  <!-- Hairline divider -->
+  <path d="M77 12 V52" stroke="#A98761" stroke-width="0.8" stroke-opacity="0.45"/>
+  <!-- Tracked wordmark + micro subtext -->
+  <text x="95" y="31" fill="#F3EFE6" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="25" font-weight="400" letter-spacing="7">TAKAHASHI</text>
+  <text x="97" y="49" fill="#A98761" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" font-weight="500" letter-spacing="7.4">LIMOUSINE</text>
+</svg>

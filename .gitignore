@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel/
+
+# Build / temp output
+dist/
+out/
+.tmp/
+.tmp-*/
+*.tsbuildinfo
+
+# Logs & caches
+*.log
+npm-debug.log*
+.cache/
+.eslintcache
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/

@@ -1,0 +1,15 @@
+{
+  "name": "takahashi-limo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Takahashi Limousine — ultra-luxury cinematic website. A project of Takahashi Auto Group INC · US DOT 4404375.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/verify.mjs",
+    "verify": "node scripts/verify.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

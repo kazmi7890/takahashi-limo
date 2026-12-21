@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#09090B">
+  <title>Takahashi Limousine — Private Chauffeured Transportation | 24/7 Concierge (619) 839-7765</title>
+  <meta name="description" content="Private chauffeured transportation across the US. 24/7 white-glove phone concierge — call to arrange. Executive sedans &amp; SUVs, Sprinters, stretch limousines, party buses and charter coaches. A project of Takahashi Auto Group INC · US DOT 4404375.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Takahashi Limousine — Every Journey. An Occasion.">
+  <meta property="og:description" content="Private chauffeured transportation across the US. 24/7 white-glove phone concierge. US DOT 4404375.">
+  <meta property="og:site_name" content="Takahashi Limousine">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <script>
+    document.documentElement.classList.add('js');
+    /* Failsafe: if the app bundle never boots, reveal all content. */
+    setTimeout(function () {
+      if (!window.__tlReady) {
+        document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); });
+      }
+    }, 3200);
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body id="top">
+
+  <!-- ══════════ Film grain — matte obsidian texture ══════════ -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ══════════ Preloader — TL monogram draws itself, curtain parts ══════════ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__panel preloader__panel--l"></div>
+    <div class="preloader__panel preloader__panel--r"></div>
+    <div class="preloader__mark">
+      <svg class="preloader__svg" viewBox="0 0 64 64" width="88" height="88" aria-hidden="true">
+        <g fill="none" stroke="#A98761" stroke-linecap="square">
+          <path class="pl-frame" d="M10 2 H54 L62 10 V54 L54 62 H10 L2 54 V10 Z" stroke-width="1.3"/>
+          <path class="pl-frame2" d="M13.5 6.5 H50.5 L57.5 13.5 V50.5 L50.5 57.5 H13.5 L6.5 50.5 V13.5 Z" stroke-width="0.7" stroke-opacity="0.4"/>
+          <path class="pl-mono" d="M16 19 H46 M31 19 V45 M31 45 H48" stroke-width="1.7" stroke="#C4A279"/>
+        </g>
+      </svg>
+      <span class="preloader__word">TAKAHASHI</span>
+      <span class="preloader__sub">LIMOUSINE</span>
+    </div>
+  </div>
+
+  <!-- ══════════ Sticky header — transparent → frosted Black Velvet glass ══════════ -->
+  <header class="hdr" id="hdr">
+    <div class="hdr__in">
+      <a class="hdr__logo" href="#top" aria-label="Takahashi Limousine — home">
+        <img src="assets/img/logo.svg" alt="Takahashi Limousine" width="336" height="64" class="hdr__logo-img">
+      </a>
+
+      <nav class="hdr__nav" aria-label="Primary">
+        <a class="hdr__link" href="#fleet">Fleet</a>
+        <a class="hdr__link" href="#services">Services</a>
+        <a class="hdr__link" href="#process">Process</a>
+        <a class="hdr__link" href="#faq">FAQ</a>
+      </nav>
+
+      <div class="hdr__act">
+        <a class="btn btn--line btn--sm hdr__call" href="tel:+16198397765">Call (619) 839-7765</a>
+        <button class="burger" id="burger" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu">
+          <span class="burger__bar"></span>
+          <span class="burger__bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════ Mobile glass menu ══════════ -->
+  <div class="mmenu" id="mmenu" hidden>
+    <div class="mmenu__glass">
+      <p class="eyebrow mmenu__eyebrow">Navigate</p>
+      <nav class="mmenu__nav" aria-label="Mobile">
+        <a class="mmenu__link" href="#fleet"><span class="mmenu__idx">01</span>Fleet</a>
+        <a class="mmenu__link" href="#services"><span class="mmenu__idx">02</span>Services</a>
+        <a class="mmenu__link" href="#process"><span class="mmenu__idx">03</span>Process</a>
+        <a class="mmenu__link" href="#faq"><span class="mmenu__idx">04</span>FAQ</a>
+        <a class="mmenu__link" href="#gallery"><span class="mmenu__idx">05</span>Gallery</a>
+      </nav>
+      <div class="mmenu__foot">
+        <a class="btn btn--bronze btn--block" href="tel:+16198397765">Call (619) 839-7765</a>
+        <p class="mmenu__meta">24/7 white-glove concierge · US DOT 4404375</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ══════════ Hero ══════════ -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero__media" aria-hidden="true">
+        <div class="hero__kb">
+          <img src="assets/img/cadillac-escalade-exterior-1536.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+      <div class="hero__veil" aria-hidden="true"></div>
+
+      <div class="hero__in container">
+        <p class="eyebrow hero__eyebrow" data-reveal style="--d:1.5s">Private Chauffeured Transportation · Across the US</p>
+
+        <h1 class="hero__h1">
+          <span class="ln"><span class="ln__i" style="--d:.15s">Every Journey.</span></span>
+          <span class="ln"><span class="ln__i" style="--d:.3s"><em>An Occasion.</em></span></span>
+        </h1>
+
+        <p class="hero__sub" data-reveal style="--d:1.95s">
+          Limousines, executive sedans, Sprinters and party buses — arranged by phone,
+          around the clock, for business, travel and celebration.
+        </p>
+
+        <ul class="hero__trust" data-reveal style="--d:2.1s">
+          <li>24/7 Concierge</li>
+          <li>Professional Chauffeurs</li>
+          <li>US DOT 4404375</li>
+        </ul>
+
+        <div class="hero__cta" data-reveal style="--d:2.25s">
+          <a class="btn btn--bronze btn--lg" href="tel:+16198397765" data-magnetic>
+            <svg class="btn__ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1.1 1.1 0 0 1 1.1-.27 11.4 11.4 0 0 0 3.6.58 1.1 1.1 0 0 1 1.1 1.1v3.4a1.1 1.1 0 0 1-1.1 1.1A18.1 18.1 0 0 1 3 4.1 1.1 1.1 0 0 1 4.1 3h3.4a1.1 1.1 0 0 1 1.1 1.1c0 1.25.2 2.45.57 3.6a1.1 1.1 0 0 1-.29 1.12Z"/></svg>
+            Call (619) 839-7765
+          </a>
+          <button class="btn btn--glass btn--lg" data-open-quote data-magnetic>Request Private Quote</button>
+        </div>
+
+        <p class="hero__micro" data-reveal style="--d:2.4s">Call to arrange · Transparent all-in quotes · Answered 24/7</p>
+      </div>
+
+      <a class="hero__scroll" href="#fleet" aria-label="Scroll to fleet">
+        <span class="hero__scroll-txt">Scroll</span>
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ══════════ Trust rail ══════════ -->
+    <div class="rail" aria-label="Service assurances">
+      <div class="rail__track">
+        <div class="rail__set">
+          <span>24/7 Live Dispatch</span><i>·</i>
+          <span>Transparent All-In Quotes</span><i>·</i>
+          <span>Professional Chauffeurs</span><i>·</i>
+          <span>Flight Tracking</span><i>·</i>
+          <span>US DOT 4404375</span><i>·</i>
+          <span>Takahashi Auto Group INC</span><i>·</i>
+        </div>
+        <div class="rail__set" aria-hidden="true">
+          <span>24/7 Live Dispatch</span><i>·</i>
+          <span>Transparent All-In Quotes</span><i>·</i>
+          <span>Professional Chauffeurs</span><i>·</i>
+          <span>Flight Tracking</span><i>·</i>
+          <span>US DOT 4404375</span><i>·</i>
+          <span>Takahashi Auto Group INC</span><i>·</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ 01 · Fleet ══════════ -->
+    <section class="sec sec--fleet" id="fleet">
+      <div class="container">
+        <header class="sec__head">
+          <p class="sec__label" data-reveal><span>01</span> / Fleet</p>
+          <div class="sec__row">
+            <h2 class="h2 rv" data-reveal>
+              <span class="ln"><span class="ln__i">A ride for every</span></span>
+              <span class="ln"><span class="ln__i"><em>kind of arrival.</em></span></span>
+            </h2>
+            <p class="sec__lede" data-reveal style="--d:.15s">
+              Nine vehicles, one standard of service. Filter by class, then select any vehicle
+              for its specifications and an instant concierge booking line.
+            </p>
+          </div>
+          <span class="rule" data-reveal aria-hidden="true"></span>
+        </header>
+
+        <div class="filters" role="group" aria-label="Filter fleet by class" data-reveal>
+          <button class="pill is-on" data-fleet-filter="all" aria-pressed="true">All</button>
+          <button class="pill" data-fleet-filter="exec" aria-pressed="false">Executive Sedans &amp; SUVs</button>
+          <button class="pill" data-fleet-filter="group" aria-pressed="false">Group &amp; Sprinters</button>
+          <button class="pill" data-fleet-filter="stretch" aria-pressed="false">Stretch &amp; Party</button>
+        </div>
+
+        <div class="fleet__grid" id="fleetGrid">
+          <noscript><p class="note">JavaScript is disabled — call <a href="tel:+16198397765">(619) 839-7765</a> and our concierge will walk you through the fleet.</p></noscript>
+        </div>
+
+        <p class="note note--wide" data-reveal>
+          Photography is shown where the vehicle is confirmed. Exact model, capacity and availability
+          are confirmed by phone for every booking.
+        </p>
+      </div>
+    </section>
+
+    <!-- ══════════ 02 · Services ══════════ -->
+    <section class="sec sec--services" id="services">
+      <div class="container">
+        <header class="sec__head">
+          <p class="sec__label" data-reveal><span>02</span> / Services</p>
+          <div class="sec__row">
+            <h2 class="h2 rv" data-reveal>
+              <span class="ln"><span class="ln__i">For the moments</span></span>
+              <span class="ln"><span class="ln__i"><em>that matter.</em></span></span>
+            </h2>
+            <p class="sec__lede" data-reveal style="--d:.15s">
+              Six ways we move groups and travellers. Every arrangement begins with a
+              conversation — <em>call to arrange</em> — so the vehicle, timing and price fit your plans.
+            </p>
+          </div>
+          <span class="rule" data-reveal aria-hidden="true"></span>
+        </header>
+
+        <div class="svc__grid">
+          <article class="svc glass" data-reveal style="--d:0s">
+            <span class="svc__num">01</span>
+            <h3 class="svc__title">Airport Transfers</h3>
+            <p class="svc__copy">On-time, flight-tracked transportation to and from the terminal — pickup adjusted for delays and early arrivals.</p>
+            <a class="link-brz" href="tel:+16198397765">Call to arrange<span class="link-brz__arw" aria-hidden="true">→</span></a>
+          </article>
+          <article class="svc glass" data-reveal style="--d:.08s">
+            <span class="svc__num">02</span>
+            <h3 class="svc__title">Corporate &amp; Hourly</h3>
+            <p class="svc__copy">Professional transportation for business and corporate travel — point-to-point or held by the hour.</p>
+            <a class="link-brz" href="tel:+16198397765">Call to arrange<span class="link-brz__arw" aria-hidden="true">→</span></a>
+          </article>
+          <article class="svc glass" data-reveal style="--d:.16s">
+            <span class="svc__num">03</span>
+            <h3 class="svc__title">Wedding Transportation</h3>
+            <p class="svc__copy">Stylish, composed rides for the couple, the wedding party and every guest on the timeline.</p>
+            <a class="link-brz" href="tel:+16198397765">Call to arrange<span class="link-brz__arw" aria-hidden="true">→</span></a>
+          </article>
+          <article class="svc glass" data-reveal style="--d:.24s">
+            <span class="svc__num">04</span>
+            <h3 class="svc__title">Birthdays &amp; Events</h3>
+            <p class="svc__copy">Celebrate with a ride that brings everyone together — from intimate dinners to full guest lists.</p>
+            <a class="link-brz" href="tel:+16198397765">Call to arrange<span class="link-brz__arw" aria-hidden="true">→</span></a>
+          </article>
+          <article class="svc glass" data-reveal style="--d:.32s">
+            <span class="svc__num">05</span>
+            <h3 class="svc__title">Point-to-Point</h3>
+            <p class="svc__copy">Direct, comfortable transportation wherever you are headed — one address to the next, no detours.</p>
+            <a class="link-brz" href="tel:+16198397765">Call to arrange<span class="link-brz__arw" aria-hidden="true">→</span></a>
+          </article>
+          <article class="svc glass" data-reveal style="--d:.4s">
+            <span class="svc__num">06</span>
+            <h3 class="svc__title">City Tours</h3>
+            <p class="svc__copy">Explore the city in comfort with your group — a chauffeur, a plan and a vehicle that keeps you together.</p>
+            <a class="link-brz" href="tel:+16198397765">Call to arrange<span class="link-brz__arw" aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ Experience — executive interior showcase ══════════ -->
+    <section class="sec sec--exp" aria-label="Interior experience">
+      <div class="container exp">
+        <figure class="exp__fig" data-reveal>
+          <img src="assets/img/blue-white-lounge-interior-1284.webp" alt="Wide blue and white lit executive lounge interior of a chauffeured vehicle" width="1284" height="856" loading="lazy" decoding="async">
+        </figure>
+        <div class="exp__body">
+          <p class="sec__label" data-reveal><span>·</span> Step inside</p>
+          <h2 class="h2 rv" data-reveal>
+            <span class="ln"><span class="ln__i">The experience</span></span>
+            <span class="ln"><span class="ln__i"><em>starts within.</em></span></span>
+          </h2>
+          <p class="exp__copy" data-reveal style="--d:.15s">
+            Spacious, immaculate cabins designed for your comfort — climate set before boarding,
+            ambient lighting dialled to the occasion, and a chauffeur who already knows the route.
+            Whether you are celebrating or closing a deal, the ride is the quiet part of the day.
+          </p>
+          <ul class="exp__list" data-reveal style="--d:.25s">
+            <li>Climate-controlled, detailed before every pickup</li>
+            <li>Ambient lighting &amp; premium sound on request</li>
+            <li>Bottled water and charging at every seat</li>
+          </ul>
+          <div data-reveal style="--d:.35s">
+            <a class="btn btn--line" href="tel:+16198397765" data-magnetic>Call (619) 839-7765</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 03 · Process ══════════ -->
+    <section class="sec sec--process" id="process">
+      <div class="container">
+        <header class="sec__head">
+          <p class="sec__label" data-reveal><span>03</span> / Process</p>
+          <div class="sec__row">
+            <h2 class="h2 rv" data-reveal>
+              <span class="ln"><span class="ln__i">Consider it</span></span>
+              <span class="ln"><span class="ln__i"><em>arranged.</em></span></span>
+            </h2>
+            <p class="sec__lede" data-reveal style="--d:.15s">
+              Three steps, one phone call. No forms to fill in, no waiting for an email reply —
+              availability, vehicle and price confirmed in a single conversation.
+            </p>
+          </div>
+          <span class="rule" data-reveal aria-hidden="true"></span>
+        </header>
+
+        <ol class="steps">
+          <li class="step glass" data-reveal style="--d:0s">
+            <span class="step__num">01</span>
+            <h3 class="step__title">Call our team</h3>
+            <p class="step__copy">Share your date, route and group size.</p>
+          </li>
+          <li class="step glass" data-reveal style="--d:.12s">
+            <span class="step__num">02</span>
+            <h3 class="step__title">Choose your ride</h3>
+            <p class="step__copy">Discuss the vehicle, pricing and availability.</p>
+          </li>
+          <li class="step glass" data-reveal style="--d:.24s">
+            <span class="step__num">03</span>
+            <h3 class="step__title">Confirm the details</h3>
+            <p class="step__copy">Finalize the arrangements with our team.</p>
+          </li>
+        </ol>
+
+        <div class="process__trust" data-reveal>
+          <span>24/7 Live Dispatch</span>
+          <span>Transparent All-In Quotes</span>
+          <span>Flight Tracking on Airport Runs</span>
+          <a href="tel:+16198397765">Call (619) 839-7765</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 04 · Gallery ══════════ -->
+    <section class="sec sec--gallery" id="gallery">
+      <div class="container">
+        <header class="sec__head">
+          <p class="sec__label" data-reveal><span>04</span> / Gallery</p>
+          <div class="sec__row">
+            <h2 class="h2 rv" data-reveal>
+              <span class="ln"><span class="ln__i">A closer look at</span></span>
+              <span class="ln"><span class="ln__i"><em>Takahashi Limousine.</em></span></span>
+            </h2>
+            <p class="sec__lede" data-reveal style="--d:.15s">
+              Exteriors, interiors and celebrations from the fleet. The vibrant cabins live here —
+              the first impression stays executive.
+            </p>
+          </div>
+          <span class="rule" data-reveal aria-hidden="true"></span>
+        </header>
+
+        <div class="filters" role="group" aria-label="Filter gallery" data-reveal>
+          <button class="pill is-on" data-gal-filter="all" aria-pressed="true">All</button>
+          <button class="pill" data-gal-filter="exterior" aria-pressed="false">Exteriors</button>
+          <button class="pill" data-gal-filter="interior" aria-pressed="false">Interiors</button>
+          <button class="pill" data-gal-filter="celebration" aria-pressed="false">Celebrations</button>
+        </div>
+
+        <div class="gal" id="galGrid">
+          <noscript><p class="note">Call <a href="tel:+16198397765">(619) 839-7765</a> for a guided walkthrough of the fleet.</p></noscript>
+        </div>
+
+        <p class="note note--wide" data-reveal>
+          Photographs are visual evidence of our vehicles — the exact vehicle for your booking is
+          confirmed by phone.
+        </p>
+      </div>
+    </section>
+
+    <!-- ══════════ 05 · FAQ ══════════ -->
+    <section class="sec sec--faq" id="faq">
+      <div class="container">
+        <header class="sec__head">
+          <p class="sec__label" data-reveal><span>05</span> / FAQ</p>
+          <div class="sec__row">
+            <h2 class="h2 rv" data-reveal>
+              <span class="ln"><span class="ln__i">Before your</span></span>
+              <span class="ln"><span class="ln__i"><em>journey.</em></span></span>
+            </h2>
+            <p class="sec__lede" data-reveal style="--d:.15s">
+              Straight answers to the questions we hear most — from pricing and timing to
+              flight tracking and group sizing.
+            </p>
+          </div>
+          <span class="rule" data-reveal aria-hidden="true"></span>
+        </header>
+
+        <div class="faq" id="faqList">
+          <div class="faq__item glass" data-reveal>
+            <button class="faq__q" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
+              <span class="faq__idx">01</span>
+              <span class="faq__txt">Which vehicle is right for my group?</span>
+              <span class="faq__ico" aria-hidden="true"></span>
+            </button>
+            <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+              <div class="faq__a-in">
+                <p>Tell our concierge your group size, luggage needs and occasion. We will recommend
+                the right class, walk you through the options and hold availability for your date —
+                usually within a couple of minutes on the phone. Nothing is booked until you agree
+                on the vehicle and the price.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq__item glass" data-reveal style="--d:.08s">
+            <button class="faq__q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+              <span class="faq__idx">02</span>
+              <span class="faq__txt">Can I arrange an airport transfer?</span>
+              <span class="faq__ico" aria-hidden="true"></span>
+            </button>
+            <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+              <div class="faq__a-in">
+                <p>Yes. Call with your airport, flight number, travel date and destination. We track
+                your flight and adjust pickup timing for delays or early arrivals, confirm the
+                meeting point before you fly, and monitor the landing so your chauffeur is in place
+                when you are.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq__item glass" data-reveal style="--d:.16s">
+            <button class="faq__q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+              <span class="faq__idx">03</span>
+              <span class="faq__txt">How is my ride priced?</span>
+              <span class="faq__ico" aria-hidden="true"></span>
+            </button>
+            <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+              <div class="faq__a-in">
+                <p>Pricing depends on the vehicle, date, route and service duration. Every quote is
+                all-in and confirmed with you before you book — you hear the total, including any
+                applicable charges, before you commit. No surge multipliers, no surprises added later.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq__item glass" data-reveal style="--d:.24s">
+            <button class="faq__q" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+              <span class="faq__idx">04</span>
+              <span class="faq__txt">What should I have ready when I call?</span>
+              <span class="faq__ico" aria-hidden="true"></span>
+            </button>
+            <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+              <div class="faq__a-in">
+                <p>Your date and pickup time, pickup and drop-off locations, number of passengers,
+                luggage or accessibility needs, and a preferred vehicle if you have one. Missing a
+                detail? Call anyway — our team can work with what you know so far.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__cta glass" data-reveal>
+          <div>
+            <p class="faq__cta-k">Still have a question?</p>
+            <p class="faq__cta-v">Our concierge answers 24/7 — no queue, no ticket number.</p>
+          </div>
+          <a class="btn btn--bronze" href="tel:+16198397765" data-magnetic>Call (619) 839-7765</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ Final CTA ══════════ -->
+    <section class="sec sec--final" aria-label="Contact">
+      <div class="container">
+        <div class="final glass" data-reveal>
+          <p class="sec__label final__label"><span>·</span> Ready when you are</p>
+          <h2 class="h2 h2--center rv" data-reveal>
+            <span class="ln"><span class="ln__i">Your next journey</span></span>
+            <span class="ln"><span class="ln__i">starts with <em>a conversation.</em></span></span>
+          </h2>
+          <p class="final__sub" data-reveal style="--d:.15s">Speak with our team, 24/7. Private chauffeured transportation across the US.</p>
+          <div class="final__cta" data-reveal style="--d:.3s">
+            <a class="btn btn--bronze btn--lg" href="tel:+16198397765" data-magnetic>Call (619) 839-7765</a>
+            <button class="btn btn--glass btn--lg" data-open-quote data-magnetic>Request Private Quote</button>
+          </div>
+          <p class="final__trust" data-reveal style="--d:.45s">Transparent All-In Quotes · 24/7 Live Dispatch · US DOT 4404375</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════ Footer ══════════ -->
+  <footer class="ftr">
+    <div class="container">
+      <div class="ftr__top">
+        <div class="ftr__brand">
+          <img src="assets/img/logo.svg" alt="Takahashi Limousine" width="336" height="64" class="ftr__logo" loading="lazy">
+          <p class="ftr__blurb">Private chauffeured transportation across the US — arranged by phone, around the clock, by a team that answers on the first ring.</p>
+          <p class="ftr__dot">24/7 White-Glove Phone Concierge</p>
+        </div>
+
+        <nav class="ftr__col" aria-label="Footer — sections">
+          <p class="ftr__h">Explore</p>
+          <a href="#fleet">Fleet</a>
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="ftr__col">
+          <p class="ftr__h">Concierge</p>
+          <a class="ftr__phone" href="tel:+16198397765">(619) 839-7765</a>
+          <a class="ftr__mail" href="mailto:booking@tkrides.com">booking@tkrides.com</a>
+          <button class="ftr__quote" data-open-quote>Request a private quote</button>
+        </div>
+
+        <div class="ftr__col ftr__col--trust">
+          <p class="ftr__h">Assurance</p>
+          <span>24/7 Live Dispatch</span>
+          <span>Transparent All-In Quotes</span>
+          <span>Professional Chauffeurs</span>
+          <span>US DOT 4404375</span>
+        </div>
+      </div>
+
+      <div class="ftr__bar">
+        <p>A project of <strong>Takahashi Auto Group INC</strong> · US DOT 4404375</p>
+        <p class="ftr__legal">© 2026 Takahashi Limousine <span class="ftr__sep">·</span> <a href="privacy.html">Privacy</a> <span class="ftr__sep">·</span> <a href="terms.html">Terms</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════ Mobile sticky concierge bar ══════════ -->
+  <div class="cbar" role="region" aria-label="Concierge shortcuts">
+    <a class="cbar__btn cbar__btn--call" href="tel:+16198397765">
+      <span class="cbar__k">24/7</span> Call now
+    </a>
+    <button class="cbar__btn cbar__btn--quote" data-open-quote>
+      <span class="cbar__k">Fast</span> Quick quote
+    </button>
+  </div>
+
+  <!-- ══════════ Vehicle slide-over drawer ══════════ -->
+  <div class="ovl" id="drawerOvl" hidden></div>
+  <aside class="drawer" id="vehicleDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer__head">
+      <p class="eyebrow" id="drawerCat">Vehicle</p>
+      <button class="x" id="drawerClose" aria-label="Close vehicle details">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer__body" id="drawerBody"><!-- populated by script --></div>
+    <div class="drawer__foot">
+      <a class="btn btn--bronze btn--block" href="tel:+16198397765">
+        <svg class="btn__ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1.1 1.1 0 0 1 1.1-.27 11.4 11.4 0 0 0 3.6.58 1.1 1.1 0 0 1 1.1 1.1v3.4a1.1 1.1 0 0 1-1.1 1.1A18.1 18.1 0 0 1 3 4.1 1.1 1.1 0 0 1 4.1 3h3.4a1.1 1.1 0 0 1 1.1 1.1c0 1.25.2 2.45.57 3.6a1.1 1.1 0 0 1-.29 1.12Z"/></svg>
+        Call (619) 839-7765
+      </a>
+      <button class="btn btn--glass btn--block" id="drawerCallbackBtn" aria-expanded="false" aria-controls="callbackForm">Request a quick callback</button>
+
+      <form class="cbform" id="callbackForm" hidden novalidate>
+        <p class="cbform__k">Quick callback</p>
+        <div class="cbform__row">
+          <label class="field">
+            <span class="field__l">Name</span>
+            <input type="text" name="cname" autocomplete="name" required placeholder="Your name">
+          </label>
+          <label class="field">
+            <span class="field__l">Phone</span>
+            <input type="tel" name="cphone" autocomplete="tel" required placeholder="Your phone number">
+          </label>
+        </div>
+        <input type="hidden" name="cvehicle" id="cbVehicle" value="">
+        <button class="btn btn--line btn--block" type="submit">Request callback</button>
+        <p class="cbform__meta" id="cbMeta">A concierge calls back within minutes — 24/7.</p>
+      </form>
+      <div class="cbform__done" id="callbackDone" hidden>
+        <p class="cbform__done-t">Request received.</p>
+        <p class="cbform__done-c">A concierge will call you shortly. For immediate service, call <a href="tel:+16198397765">(619) 839-7765</a>.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══════════ Quote modal ══════════ -->
+  <div class="modal" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="quoteTitle" hidden>
+    <div class="modal__card glass" role="document">
+      <div class="modal__head">
+        <div>
+          <p class="eyebrow">Private quote</p>
+          <h2 class="modal__title" id="quoteTitle">Request a private quote.</h2>
+        </div>
+        <button class="x" id="quoteClose" aria-label="Close quote form">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <form class="qform" id="quoteForm" novalidate>
+        <fieldset class="qform__set">
+          <legend class="qform__leg">Trip details</legend>
+          <div class="qform__grid">
+            <label class="field">
+              <span class="field__l">Date</span>
+              <input type="date" name="qdate" required>
+            </label>
+            <label class="field">
+              <span class="field__l">Group size</span>
+              <input type="number" name="qgroup" min="1" max="500" inputmode="numeric" placeholder="e.g. 4" required>
+            </label>
+            <label class="field field--wide">
+              <span class="field__l">Pickup</span>
+              <input type="text" name="qpickup" placeholder="Address, hotel or terminal" required>
+            </label>
+            <label class="field field--wide">
+              <span class="field__l">Drop-off</span>
+              <input type="text" name="qdrop" placeholder="Address, hotel or terminal" required>
+            </label>
+            <label class="field field--wide">
+              <span class="field__l">Preferred vehicle</span>
+              <select name="qvehicle" id="qVehicle">
+                <option value="Recommend for me">Recommend for me</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="qform__set">
+          <legend class="qform__leg">Contact</legend>
+          <div class="qform__grid">
+            <label class="field">
+              <span class="field__l">Phone</span>
+              <input type="tel" name="qphone" autocomplete="tel" placeholder="(619) 839-7765" required>
+            </label>
+            <label class="field">
+              <span class="field__l">Email</span>
+              <input type="email" name="qemail" autocomplete="email" placeholder="you@company.com">
+            </label>
+          </div>
+        </fieldset>
+
+        <p class="qform__err" id="qErr" hidden role="alert">Please complete the highlighted fields.</p>
+
+        <button class="btn btn--bronze btn--lg btn--block" type="submit">Request my quote</button>
+        <p class="qform__meta">Prefer to talk? Call <a href="tel:+16198397765">(619) 839-7765</a> — answered 24/7. Quotes are all-in and confirmed before you book.</p>
+      </form>
+
+      <div class="qdone" id="quoteDone" hidden>
+        <span class="qdone__ring" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </span>
+        <h3 class="qdone__t">Request received.</h3>
+        <p class="qdone__c">A concierge is reviewing your route and will call you back shortly — usually within minutes, 24/7.</p>
+        <div class="qdone__acts">
+          <a class="btn btn--bronze" href="tel:+16198397765">Call (619) 839-7765</a>
+          <button class="btn btn--glass" id="qDoneClose">Close</button>
+        </div>
+        <p class="qdone__meta">A project of Takahashi Auto Group INC · US DOT 4404375</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ Gallery lightbox ══════════ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="x lightbox__close" id="lbClose" aria-label="Close photo viewer">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button class="lb-nav lb-nav--prev" id="lbPrev" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <figure class="lightbox__fig">
+      <img id="lbImg" src="" alt="">
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="lb-nav lb-nav--next" id="lbNext" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

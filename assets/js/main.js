@@ -1,0 +1,541 @@
+/* ═══════════════════════════════════════════════════════════════════
+   TAKAHASHI LIMOUSINE — interaction engine
+   Preloader · header · mobile menu · reveals · parallax · magnetic
+   fleet filter + slide-over drawer · gallery + lightbox · FAQ ·
+   quote modal · callback form · mobile concierge bar
+   Zero-dependency, guarded, reduced-motion aware.
+   ═══════════════════════════════════════════════════════════════════ */
+(() => {
+  'use strict';
+
+  const $ = (s, c) => (c || document).querySelector(s);
+  const $$ = (s, c) => Array.prototype.slice.call((c || document).querySelectorAll(s));
+  const mq = (q) => (window.matchMedia ? window.matchMedia(q) : { matches: false });
+  const REDUCE = mq('(prefers-reduced-motion: reduce)').matches;
+  const FINE = mq('(hover: hover) and (pointer: fine)').matches;
+  const raf = (fn) => (window.requestAnimationFrame ? requestAnimationFrame(fn) : setTimeout(fn, 16));
+
+  const FLEET = window.TL_FLEET || [];
+  const GALLERY = window.TL_GALLERY || [];
+  const PHONE_DISPLAY = '(619) 839-7765';
+
+  /* ── Layer manager (drawer / modal / lightbox / menu) ─────────── */
+  const layers = [];
+  let lockCount = 0;
+
+  function lockScroll() {
+    lockCount += 1;
+    document.body.classList.add('is-locked');
+  }
+  function unlockScroll() {
+    lockCount = Math.max(0, lockCount - 1);
+    if (lockCount === 0) document.body.classList.remove('is-locked');
+  }
+
+  function openLayer(el, opts) {
+    if (!el || layers.indexOf(el) !== -1) return;
+    opts = opts || {};
+    el.hidden = false;
+    layers.push(el);
+    lockScroll();
+    raf(() => { el.classList.add(opts.openClass || 'is-on'); });
+    const target = opts.focus ? $(opts.focus, el) : null;
+    setTimeout(() => {
+      try { (target || el).focus({ preventScroll: true }); } catch (e) { /* noop */ }
+    }, REDUCE ? 0 : 160);
+  }
+
+  function closeLayer(el, opts) {
+    if (!el) return;
+    opts = opts || {};
+    const i = layers.indexOf(el);
+    if (i !== -1) layers.splice(i, 1);
+    el.classList.remove(opts.openClass || 'is-on');
+    if (opts.closeClass) el.classList.remove(opts.closeClass);
+    unlockScroll();
+    const done = () => { el.hidden = true; };
+    setTimeout(done, REDUCE ? 10 : opts.exit || 600);
+    if (opts.restore !== false && document.activeElement && el.contains(document.activeElement)) {
+      try { opts.returnFocus ? opts.returnFocus.focus({ preventScroll: true }) : document.activeElement.blur(); } catch (e) { /* noop */ }
+    }
+  }
+
+  function topLayer() { return layers[layers.length - 1]; }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && layers.length) {
+      const top = topLayer();
+      if (top === quoteModal) closeQuote();
+      else if (top === lightbox) closeLightbox();
+      else if (top === drawer) closeDrawer();
+      else if (top === mmenu) closeMenu();
+      e.preventDefault();
+      return;
+    }
+    if (e.key === 'Tab' && layers.length) {
+      const top = topLayer();
+      const nodes = $$('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])', top)
+        .filter((n) => n.offsetParent !== null || n === document.activeElement || top.contains(n));
+      if (!nodes.length) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+      else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
+    }
+  });
+
+  /* ── Preloader cleanup ────────────────────────────────────────── */
+  const preloader = $('#preloader');
+  if (preloader) {
+    setTimeout(() => { preloader.remove(); }, REDUCE ? 50 : 2600);
+  }
+
+  /* ── Header scroll state ──────────────────────────────────────── */
+  const hdr = $('#hdr');
+  const cbar = $('.cbar');
+  let lastY = -1;
+  let ticking = false;
+
+  function onScroll() {
+    const y = window.scrollY || window.pageYOffset || 0;
+    if (y === lastY) { ticking = false; return; }
+    lastY = y;
+    if (hdr) hdr.classList.toggle('is-scrolled', y > 24);
+    if (cbar) cbar.classList.toggle('is-up', y > 420);
+    parallax(y);
+    ticking = false;
+  }
+  function requestScroll() {
+    if (!ticking) { ticking = true; raf(onScroll); }
+  }
+  window.addEventListener('scroll', requestScroll, { passive: true });
+
+  /* ── Hero parallax ────────────────────────────────────────────── */
+  const heroMedia = $('.hero__media');
+  function parallax(y) {
+    if (!heroMedia || REDUCE) return;
+    const h = window.innerHeight || 800;
+    if (y > h * 1.2) return;
+    heroMedia.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(2) + 'px,0)';
+  }
+
+  /* ── Reveal choreography ──────────────────────────────────────── */
+  function forceReveal() {
+    $$('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+  }
+  function initReveal() {
+    const items = $$('[data-reveal]');
+    if (REDUCE || !('IntersectionObserver' in window)) { forceReveal(); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    items.forEach((el) => io.observe(el));
+  }
+
+  /* ── Mobile menu ──────────────────────────────────────────────── */
+  const burger = $('#burger');
+  const mmenu = $('#mmenu');
+
+  function openMenu() {
+    if (!mmenu) return;
+    mmenu.hidden = false;
+    raf(() => mmenu.classList.add('is-open'));
+    if (burger) burger.setAttribute('aria-expanded', 'true');
+    lockScroll();
+    layers.push(mmenu);
+  }
+  function closeMenu() {
+    if (!mmenu) return;
+    mmenu.classList.remove('is-open');
+    if (burger) burger.setAttribute('aria-expanded', 'false');
+    unlockScroll();
+    const i = layers.indexOf(mmenu);
+    if (i !== -1) layers.splice(i, 1);
+    setTimeout(() => { mmenu.hidden = true; }, REDUCE ? 10 : 500);
+  }
+  if (burger && mmenu) {
+    burger.addEventListener('click', () => {
+      if (burger.getAttribute('aria-expanded') === 'true') closeMenu();
+      else openMenu();
+    });
+    $$('.mmenu__link', mmenu).forEach((a) => a.addEventListener('click', closeMenu));
+  }
+
+  /* ── Magnetic buttons ─────────────────────────────────────────── */
+  function initMagnetic() {
+    if (!FINE || REDUCE) return;
+    $$('[data-magnetic]').forEach((el) => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        const dx = (e.clientX - r.left - r.width / 2) * 0.18;
+        const dy = (e.clientY - r.top - r.height / 2) * 0.3 - 2;
+        el.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  /* ── Glass cursor spotlight ───────────────────────────────────── */
+  function initSpotlight() {
+    if (!FINE) return;
+    document.addEventListener('pointermove', (e) => {
+      const g = e.target && e.target.closest ? e.target.closest('.glass') : null;
+      if (!g) return;
+      const r = g.getBoundingClientRect();
+      g.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      g.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    }, { passive: true });
+  }
+
+  /* ── Fleet ────────────────────────────────────────────────────── */
+  const fleetGrid = $('#fleetGrid');
+  let fleetFilter = 'all';
+
+  function fleetCard(v, i) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'vcard glass';
+    b.dataset.cat = v.cat;
+    b.dataset.id = v.id;
+    b.setAttribute('data-reveal', '');
+    b.style.setProperty('--d', (i % 3) * 0.08 + 's');
+    b.setAttribute('aria-label', 'View vehicle details: ' + v.name);
+    b.innerHTML =
+      '<span class="vcard__media">' +
+        '<img class="vcard__img" src="' + v.img + '" alt="' + v.alt + '" loading="lazy" decoding="async">' +
+        '<span class="vcard__idx">' + v.idx + '</span>' +
+      '</span>' +
+      '<span class="vcard__body">' +
+        '<span class="vcard__cat">' + v.catLabel + '</span>' +
+        '<span class="vcard__name">' + v.name + '</span>' +
+        '<span class="vcard__tag">' + v.tag + '</span>' +
+        '<span class="vcard__meta">' +
+          '<span class="vcard__pax">' + v.pax + '</span>' +
+          '<span class="vcard__view">View vehicle <span aria-hidden="true">→</span></span>' +
+        '</span>' +
+      '</span>';
+    b.addEventListener('click', () => openDrawer(v));
+    return b;
+  }
+
+  function renderFleet() {
+    if (!fleetGrid) return;
+    FLEET.forEach((v, i) => fleetGrid.appendChild(fleetCard(v, i)));
+  }
+
+  function applyFleetFilter(cat) {
+    if (!fleetGrid) return;
+    fleetFilter = cat;
+    let visible = 0;
+    $$('.vcard', fleetGrid).forEach((card) => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+    fleetGrid.classList.toggle('is-duo', visible <= 2);
+  }
+
+  $$('[data-fleet-filter]').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      $$('[data-fleet-filter]').forEach((p) => {
+        p.classList.toggle('is-on', p === pill);
+        p.setAttribute('aria-pressed', p === pill ? 'true' : 'false');
+      });
+      applyFleetFilter(pill.dataset.fleetFilter);
+    });
+  });
+
+  /* ── Vehicle drawer ───────────────────────────────────────────── */
+  const drawer = $('#vehicleDrawer');
+  const drawerOvl = $('#drawerOvl');
+  const drawerBody = $('#drawerBody');
+  const drawerClose = $('#drawerClose');
+  const callbackBtn = $('#drawerCallbackBtn');
+  const callbackForm = $('#callbackForm');
+  const callbackDone = $('#callbackDone');
+  const cbVehicle = $('#cbVehicle');
+  let returnTo = null;
+
+  function drawerMarkup(v) {
+    const specs = v.specs.map((s) =>
+      '<div class="d-spec"><span class="d-spec__k">' + s[0] + '</span><span class="d-spec__v">' + s[1] + '</span></div>'
+    ).join('');
+    const chips = v.ideal.map((t) => '<span class="d-chip">' + t + '</span>').join('');
+    return '' +
+      '<div class="d-hero"><img src="' + v.img + '" alt="' + v.alt + '" decoding="async"></div>' +
+      '<div><p class="d-tag">' + v.tag + '</p><h3 class="d-name" id="drawerTitle">' + v.name + '</h3></div>' +
+      '<p class="d-copy">' + v.copy + '</p>' +
+      '<div class="d-specs">' + specs + '</div>' +
+      '<div><p class="d-sub">Ideal for</p><div class="d-chips">' + chips + '</div></div>' +
+      '<p class="d-trust">Confirmed by phone · Transparent all-in quote · 24/7 dispatch</p>';
+  }
+
+  function openDrawer(v) {
+    if (!drawer || !drawerBody) return;
+    returnTo = document.activeElement;
+    drawerBody.innerHTML = drawerMarkup(v);
+    if (cbVehicle) cbVehicle.value = v.name;
+    if (callbackForm) { callbackForm.hidden = true; }
+    if (callbackDone) { callbackDone.hidden = true; }
+    if (callbackBtn) {
+      callbackBtn.hidden = false;
+      callbackBtn.setAttribute('aria-expanded', 'false');
+    }
+    drawer.setAttribute('aria-labelledby', 'drawerTitle');
+    openLayer(drawer, { openClass: 'is-open', focus: '#drawerClose' });
+    if (drawerOvl) {
+      drawerOvl.hidden = false;
+      raf(() => drawerOvl.classList.add('is-on'));
+    }
+  }
+
+  function closeDrawer() {
+    if (!drawer) return;
+    closeLayer(drawer, {
+      openClass: 'is-open',
+      exit: 650,
+      returnFocus: returnTo && returnTo.focus ? returnTo : null
+    });
+    if (drawerOvl) {
+      drawerOvl.classList.remove('is-on');
+      setTimeout(() => { drawerOvl.hidden = true; }, REDUCE ? 10 : 500);
+    }
+  }
+
+  if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+  if (drawerOvl) drawerOvl.addEventListener('click', closeDrawer);
+
+  if (callbackBtn && callbackForm) {
+    callbackBtn.addEventListener('click', () => {
+      const open = callbackForm.hidden;
+      callbackForm.hidden = !open;
+      if (callbackDone) callbackDone.hidden = true;
+      callbackBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        const first = $('input', callbackForm);
+        if (first) setTimeout(() => { try { first.focus({ preventScroll: true }); } catch (e) { /* noop */ } }, 60);
+      }
+    });
+  }
+
+  function validate(form, fields) {
+    let ok = true;
+    fields.forEach((name) => {
+      const input = form.elements[name];
+      if (!input) return;
+      const val = (input.value || '').trim();
+      const good = val.length > 0 && (name !== 'qemail' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val));
+      input.classList.toggle('is-bad', !good);
+      if (!good) ok = false;
+    });
+    return ok;
+  }
+
+  if (callbackForm) {
+    callbackForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!validate(callbackForm, ['cname', 'cphone'])) return;
+      callbackForm.hidden = true;
+      if (callbackBtn) callbackBtn.hidden = true;
+      if (callbackDone) {
+        callbackDone.hidden = false;
+        callbackDone.setAttribute('role', 'status');
+      }
+    });
+  }
+
+  /* ── Gallery + lightbox ───────────────────────────────────────── */
+  const galGrid = $('#galGrid');
+  let galFilter = 'all';
+  let lbList = [];
+  let lbIndex = 0;
+
+  function galItem(g, i) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'gitem';
+    b.dataset.cat = g.cat;
+    b.setAttribute('data-reveal', '');
+    b.style.setProperty('--d', (i % 3) * 0.07 + 's');
+    b.setAttribute('aria-label', 'Open photo: ' + g.cap);
+    b.innerHTML =
+      '<img src="' + g.img + '" alt="' + g.alt + '" loading="lazy" decoding="async">' +
+      '<span class="gitem__cap">' + g.cap + '</span>';
+    b.addEventListener('click', () => openLightbox(b));
+    return b;
+  }
+
+  function renderGallery() {
+    if (!galGrid) return;
+    GALLERY.forEach((g, i) => galGrid.appendChild(galItem(g, i)));
+  }
+
+  function applyGalFilter(cat) {
+    if (!galGrid) return;
+    galFilter = cat;
+    $$('.gitem', galGrid).forEach((it) => {
+      it.hidden = !(cat === 'all' || it.dataset.cat === cat);
+    });
+  }
+
+  $$('[data-gal-filter]').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      $$('[data-gal-filter]').forEach((p) => {
+        p.classList.toggle('is-on', p === pill);
+        p.setAttribute('aria-pressed', p === pill ? 'true' : 'false');
+      });
+      applyGalFilter(pill.dataset.galFilter);
+    });
+  });
+
+  const lightbox = $('#lightbox');
+  const lbImg = $('#lbImg');
+  const lbCap = $('#lbCap');
+  let lbReturn = null;
+
+  function lbSync() {
+    const g = lbList[lbIndex];
+    if (!g || !lbImg) return;
+    const img = $('img', g);
+    lbImg.src = img ? img.getAttribute('src') : '';
+    lbImg.alt = img ? img.getAttribute('alt') : '';
+    if (lbCap) lbCap.textContent = g.dataset.cat ? (g.querySelector('.gitem__cap') || {}).textContent || '' : '';
+  }
+
+  function openLightbox(btn) {
+    if (!lightbox) return;
+    lbReturn = btn;
+    lbList = $$('.gitem', galGrid).filter((i) => !i.hidden);
+    lbIndex = Math.max(0, lbList.indexOf(btn));
+    lbSync();
+    openLayer(lightbox, { focus: '#lbClose' });
+  }
+  function closeLightbox() {
+    if (!lightbox) return;
+    closeLayer(lightbox, { exit: 400, returnFocus: lbReturn });
+  }
+  function lbStep(d) {
+    if (!lbList.length) return;
+    lbIndex = (lbIndex + d + lbList.length) % lbList.length;
+    lbSync();
+  }
+
+  const lbClose = $('#lbClose');
+  const lbPrev = $('#lbPrev');
+  const lbNext = $('#lbNext');
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lbPrev) lbPrev.addEventListener('click', () => lbStep(-1));
+  if (lbNext) lbNext.addEventListener('click', () => lbStep(1));
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.hidden) return;
+      if (e.key === 'ArrowLeft') lbStep(-1);
+      if (e.key === 'ArrowRight') lbStep(1);
+    });
+  }
+
+  /* ── FAQ accordion ────────────────────────────────────────────── */
+  $$('.faq__q').forEach((q) => {
+    q.addEventListener('click', () => {
+      const item = q.closest('.faq__item');
+      const open = q.getAttribute('aria-expanded') === 'true';
+      $$('.faq__item').forEach((other) => {
+        const oq = $('.faq__q', other);
+        other.classList.remove('is-open');
+        if (oq) oq.setAttribute('aria-expanded', 'false');
+      });
+      if (!open && item) {
+        item.classList.add('is-open');
+        q.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ── Quote modal ──────────────────────────────────────────────── */
+  const quoteModal = $('#quoteModal');
+  const quoteForm = $('#quoteForm');
+  const quoteDone = $('#quoteDone');
+  const qErr = $('#qErr');
+  let quoteReturn = null;
+
+  function fillVehicles() {
+    const sel = $('#qVehicle');
+    if (!sel) return;
+    FLEET.forEach((v) => {
+      const o = document.createElement('option');
+      o.value = v.name;
+      o.textContent = v.name;
+      sel.appendChild(o);
+    });
+  }
+
+  function openQuote() {
+    if (!quoteModal) return;
+    quoteReturn = document.activeElement;
+    if (quoteForm) quoteForm.hidden = false;
+    if (quoteDone) quoteDone.hidden = true;
+    if (qErr) qErr.hidden = true;
+    $$('.is-bad', quoteModal).forEach((i) => i.classList.remove('is-bad'));
+    openLayer(quoteModal, { focus: '#quoteClose' });
+  }
+  function closeQuote() {
+    if (!quoteModal) return;
+    closeLayer(quoteModal, { exit: 450, returnFocus: quoteReturn && quoteReturn.focus ? quoteReturn : null });
+  }
+
+  $$('[data-open-quote]').forEach((b) => b.addEventListener('click', openQuote));
+  const quoteClose = $('#quoteClose');
+  const qDoneClose = $('#qDoneClose');
+  if (quoteClose) quoteClose.addEventListener('click', closeQuote);
+  if (qDoneClose) qDoneClose.addEventListener('click', closeQuote);
+  if (quoteModal) quoteModal.addEventListener('click', (e) => { if (e.target === quoteModal) closeQuote(); });
+
+  if (quoteForm) {
+    const dateInput = quoteForm.elements['qdate'];
+    if (dateInput && !dateInput.min) {
+      const t = new Date();
+      dateInput.min = t.toISOString().slice(0, 10);
+    }
+    quoteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ok = validate(quoteForm, ['qdate', 'qgroup', 'qpickup', 'qdrop', 'qphone']);
+      if (!ok) {
+        if (qErr) qErr.hidden = false;
+        return;
+      }
+      if (qErr) qErr.hidden = true;
+      /* Hook: POST to your CRM / form endpoint here before showing success. */
+      quoteForm.hidden = true;
+      if (quoteDone) {
+        quoteDone.hidden = false;
+        quoteDone.setAttribute('role', 'status');
+      }
+    });
+    quoteForm.addEventListener('input', (e) => {
+      if (e.target && e.target.classList && e.target.classList.contains('is-bad')) {
+        e.target.classList.remove('is-bad');
+      }
+    });
+  }
+
+  /* ── Boot ─────────────────────────────────────────────────────── */
+  function boot() {
+    renderFleet();
+    renderGallery();
+    fillVehicles();
+    initReveal();
+    initMagnetic();
+    initSpotlight();
+    onScroll();
+    window.__tlReady = true;
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
