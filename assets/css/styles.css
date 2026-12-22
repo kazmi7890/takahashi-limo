@@ -41,6 +41,9 @@
   --hdr-h: 84px;
   --sec-y: clamp(88px, 12vw, 168px);
   --r: 4px;
+
+  /* Scroll-driven hero progress — 0 at the top, 1 past the hero (JS) */
+  --hp: 0;
 }
 
 /* ── Reset / base ───────────────────────────────────────────────── */
@@ -517,6 +520,34 @@ section[id] { scroll-margin-top: calc(var(--hdr-h) + 14px); }
 .burger[aria-expanded="true"] .burger__bar:first-child { transform: translateY(3px) rotate(45deg); }
 .burger[aria-expanded="true"] .burger__bar:last-child { transform: translateY(-3px) rotate(-45deg); }
 
+/* ── Sound toggle — Escalade startup cue ───────────────────────── */
+.snd {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r);
+  background: rgba(21, 20, 18, 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--silk);
+  transition: border-color 0.35s ease, color 0.35s ease, background-color 0.35s ease;
+}
+.snd:hover {
+  border-color: var(--hair-strong);
+  color: var(--brz-hi);
+  background: rgba(169, 135, 97, 0.14);
+}
+.snd__ico {
+  grid-area: 1 / 1;
+  display: block;
+  transition: opacity 0.3s ease, transform 0.3s var(--ease);
+}
+.snd__ico--off { opacity: 0; transform: scale(0.7); }
+.snd[aria-pressed="false"] .snd__ico--on { opacity: 0; transform: scale(0.7); }
+.snd[aria-pressed="false"] .snd__ico--off { opacity: 1; transform: none; }
+
 /* ── Mobile glass menu ──────────────────────────────────────────── */
 .mmenu {
   position: fixed;
@@ -601,7 +632,27 @@ section[id] { scroll-margin-top: calc(var(--hdr-h) + 14px); }
     linear-gradient(90deg, rgba(9, 9, 11, 0.78) 0%, rgba(9, 9, 11, 0.18) 55%, rgba(9, 9, 11, 0.55) 100%);
 }
 
-.hero__in { position: relative; }
+/* Three.js constellation — sits above the veil, below the copy.
+   Faded in per-frame by hero-3d.js as the preloader curtain parts. */
+.hero__gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+.hero__in {
+  position: relative;
+  /* Scroll depth: drifts up + fades as the constellation dollies in */
+  translate: 0 calc(var(--hp) * -8vh);
+  opacity: calc(1 - var(--hp));
+  will-change: translate, opacity;
+}
 .hero__eyebrow { margin-bottom: clamp(20px, 3vh, 32px); }
 
 .hero__h1 {
@@ -1713,6 +1764,8 @@ input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.75) sep
   .rule { transform: scaleX(1) !important; }
   .preloader { display: none; }
   .hero__kb { animation: none; }
+  .hero__gl { display: none !important; }
+  .hero__in { translate: none !important; opacity: 1 !important; }
   .rail__track { animation: none; }
   .grain { animation: none; }
 }

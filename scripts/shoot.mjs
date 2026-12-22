@@ -15,6 +15,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const profile = join(tmpdir(), 'tl-chrome-profile-' + Date.now());
 const chrome = spawn(CHROME, [
   '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run',
+  '--enable-unsafe-swiftshader', '--mute-audio',
   `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
   '--window-size=1440,900', 'about:blank'
 ], { stdio: ['ignore', 'ignore', 'pipe'] });
@@ -97,6 +98,8 @@ async function shoot(name) {
       const q = document.getElementById('quoteModal');
       d.textContent = ${JSON.stringify(name)} + ' #' + ${shotNonce} +
         ' | y=' + Math.round(window.scrollY) + ' | href=' + location.host +
+        ' | gl=' + (document.documentElement.dataset.gl || '-') +
+        ' | hp=' + ((getComputedStyle(document.documentElement).getPropertyValue('--hp') || '0').trim()) +
         ' | modalHidden=' + (q ? q.hasAttribute('hidden') : 'gone') +
         ' | modalDisp=' + (q ? getComputedStyle(q).display : 'gone') +
         ' | t=' + Math.round(performance.now());
@@ -163,6 +166,24 @@ await send('Page.navigate', { url: BASE });
 await sleep(4400); /* preloader + hero choreography */
 await health('page-load');
 await shoot('01-hero.png');
+
+/* Hero depth pass — pointer parallax, then the scroll dolly */
+const glState = await send('Runtime.evaluate', {
+  expression: `document.documentElement.dataset.gl || '-'`, returnByValue: true
+});
+console.log('  WebGL: ' + glState.result.value + (glState.result.value === 'ok' ? ' ✓' : ' ✗'));
+if (glState.result.value !== 'ok') process.exitCode = 1;
+await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1080, y: 300, button: 'none', buttons: 0 });
+await sleep(1000);
+await shoot('01b-hero-parallax.png');
+await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 360, y: 660, button: 'none', buttons: 0 });
+await sleep(1000);
+await shoot('01c-hero-parallax-b.png');
+await send('Runtime.evaluate', { expression: `window.scrollTo(0, Math.round(window.innerHeight * 0.55))` });
+await sleep(1200);
+await shoot('01d-hero-scroll.png');
+await send('Runtime.evaluate', { expression: `window.scrollTo(0, 0)` });
+await sleep(800);
 
 const sections = [
   ['02-fleet', '#fleet'],

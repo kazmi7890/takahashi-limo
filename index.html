@@ -12,6 +12,7 @@
   <meta property="og:description" content="Private chauffeured transportation across the US. 24/7 white-glove phone concierge. US DOT 4404375.">
   <meta property="og:site_name" content="Takahashi Limousine">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preload" href="assets/audio/escalade-start.mp3" as="audio" type="audio/mpeg">
   <script>
     document.documentElement.classList.add('js');
     /* Failsafe: if the app bundle never boots, reveal all content. */
@@ -64,6 +65,17 @@
 
       <div class="hdr__act">
         <a class="btn btn--line btn--sm hdr__call" href="tel:+16198397765">Call (619) 839-7765</a>
+        <button class="snd" id="sndBtn" type="button" aria-pressed="true" aria-label="Mute the engine startup sound" title="Engine sound">
+          <svg class="snd__ico snd__ico--on" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+            <path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5H4z" fill="currentColor"/>
+            <path d="M15.4 9.4a4 4 0 0 1 0 5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M17.9 7a7.4 7.4 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="snd__ico snd__ico--off" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+            <path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5H4z" fill="currentColor"/>
+            <path d="M15.5 9.8l5 4.4M20.5 9.8l-5 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
         <button class="burger" id="burger" aria-expanded="false" aria-controls="mmenu" aria-label="Open menu">
           <span class="burger__bar"></span>
           <span class="burger__bar"></span>
@@ -100,6 +112,7 @@
         </div>
       </div>
       <div class="hero__veil" aria-hidden="true"></div>
+      <canvas class="hero__gl" id="heroGl" aria-hidden="true"></canvas>
 
       <div class="hero__in container">
         <p class="eyebrow hero__eyebrow" data-reveal style="--d:1.5s">Private Chauffeured Transportation · Across the US</p>
@@ -665,5 +678,6 @@
 
   <script src="assets/js/data.js" defer></script>
   <script src="assets/js/main.js" defer></script>
+  <script type="module" src="assets/js/hero-3d.js"></script>
 </body>
 </html>

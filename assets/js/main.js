@@ -102,6 +102,7 @@
     lastY = y;
     if (hdr) hdr.classList.toggle('is-scrolled', y > 24);
     if (cbar) cbar.classList.toggle('is-up', y > 420);
+    heroProgress(y);
     parallax(y);
     ticking = false;
   }
@@ -110,13 +111,26 @@
   }
   window.addEventListener('scroll', requestScroll, { passive: true });
 
-  /* ── Hero parallax ────────────────────────────────────────────── */
+  /* ── Hero parallax + scroll progress ──────────────────────────── */
   const heroMedia = $('.hero__media');
+  const heroEl = $('.hero');
+  let lastHp = -1;
+
   function parallax(y) {
     if (!heroMedia || REDUCE) return;
     const h = window.innerHeight || 800;
     if (y > h * 1.2) return;
     heroMedia.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(2) + 'px,0)';
+  }
+
+  /* Drives the hero content drift + WebGL dolly (styles.css --hp). */
+  function heroProgress(y) {
+    if (!heroEl || REDUCE) return;
+    const h = heroEl.offsetHeight || window.innerHeight || 800;
+    const hp = Math.min(1, Math.max(0, y / (h * 0.85)));
+    if (hp === lastHp) return;
+    lastHp = hp;
+    document.documentElement.style.setProperty('--hp', hp.toFixed(3));
   }
 
   /* ── Reveal choreography ──────────────────────────────────────── */
@@ -521,6 +535,129 @@
     });
   }
 
+  /* ── Startup sound — Escalade ignition cue ──────────────────────
+     Browsers block audio before a user gesture, so the cue attempts
+     to play as the preloader curtain parts (styles.css plPartL @1.5s)
+     and falls back to the first pointer/key gesture within 12s.
+     The mute choice persists in localStorage. */
+  const sndBtn = $('#sndBtn');
+  const SND_SRC = 'assets/audio/escalade-start.mp3';
+  const AC = window.AudioContext || window.webkitAudioContext || null;
+  let soundOn = true;
+  try { soundOn = localStorage.getItem('tl-sound') !== 'off'; } catch (e) { /* private mode */ }
+
+  let actx = null;
+  let sndBuf = null;
+  let sndFailed = false;
+  let bufPromise = null;
+  let cueState = 'idle';   /* idle → playing → done (one cue per load) */
+  let cueSrc = null;
+  let cueArmed = false;
+  let cueExpired = false;
+  let gestureOff = null;
+  let gestureTimer = 0;
+
+  function sndSync() {
+    if (!sndBtn) return;
+    sndBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    sndBtn.setAttribute('aria-label', soundOn ? 'Mute the engine startup sound' : 'Play the engine startup sound');
+  }
+
+  function sndCtx() {
+    if (!AC) return null;
+    if (!actx) { try { actx = new AC(); } catch (e) { return null; } }
+    return actx;
+  }
+
+  function sndLoad() {
+    const ctx = sndCtx();
+    if (!ctx || sndBuf || sndFailed || bufPromise) return;
+    bufPromise = fetch(SND_SRC)
+      .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+      .then((ab) => ctx.decodeAudioData(ab))
+      .then((b) => { sndBuf = b; if (cueArmed && soundOn) sndAttempt(); })
+      .catch(() => { sndFailed = true; if (sndBtn) sndBtn.hidden = true; });
+  }
+
+  function sndStop() {
+    if (cueSrc) {
+      cueSrc.onended = null;
+      try { cueSrc.stop(); } catch (e) { /* noop */ }
+      cueSrc = null;
+    }
+    cueState = 'idle';
+  }
+
+  function sndStart() {
+    const ctx = sndCtx();
+    if (!ctx || !sndBuf || !soundOn || cueState !== 'idle') return false;
+    try {
+      if (ctx.state !== 'running') ctx.resume().catch(() => {});
+      const src = ctx.createBufferSource();
+      src.buffer = sndBuf;
+      const g = ctx.createGain();
+      const t = ctx.currentTime;
+      const d = sndBuf.duration;
+      /* Gentle ramp in, gentle tail — the cue never clips in. */
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.5, t + 0.3);
+      g.gain.setValueAtTime(0.5, t + Math.max(0.4, d - 0.35));
+      g.gain.linearRampToValueAtTime(0.0001, t + d);
+      src.connect(g);
+      g.connect(ctx.destination);
+      src.onended = () => { if (cueSrc === src) cueSrc = null; cueState = 'done'; };
+      src.start();
+      cueSrc = src;
+      cueState = 'playing';
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function sndAttempt() {
+    if (!soundOn || cueExpired || cueState !== 'idle') return;
+    const ctx = sndCtx();
+    if (!ctx || !sndBuf) return;
+    if (ctx.state === 'running') { sndStart(); return; }
+    /* Autoplay-blocked: unlock on the first real gesture (≤12s). */
+    ctx.resume()
+      .then(() => { if (!cueExpired && soundOn && cueState === 'idle') sndStart(); })
+      .catch(() => {});
+    if (!gestureOff) {
+      const kick = () => {
+        if (gestureOff) gestureOff();
+        const c = sndCtx();
+        if (c) c.resume().catch(() => {});
+      };
+      const events = ['pointerdown', 'keydown', 'touchstart'];
+      const off = () => {
+        events.forEach((ev) => window.removeEventListener(ev, kick));
+        clearTimeout(gestureTimer);
+        gestureOff = null;
+      };
+      gestureOff = off;
+      events.forEach((ev) => window.addEventListener(ev, kick, { passive: true }));
+      gestureTimer = setTimeout(() => { cueExpired = true; if (gestureOff) gestureOff(); }, 12000);
+    }
+  }
+
+  if (sndBtn) {
+    sndSync();
+    sndBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      try { localStorage.setItem('tl-sound', soundOn ? 'on' : 'off'); } catch (e) { /* noop */ }
+      sndSync();
+      if (!soundOn) {
+        sndStop();
+        cueExpired = true;
+        if (gestureOff) gestureOff();
+      } else {
+        cueExpired = false;
+        cueState = 'idle';
+        sndAttempt();
+      }
+    });
+  }
+
   /* ── Boot ─────────────────────────────────────────────────────── */
   function boot() {
     renderFleet();
@@ -529,6 +666,12 @@
     initReveal();
     initMagnetic();
     initSpotlight();
+    sndLoad();
+    /* Fire the ignition cue as the preloader curtain parts (CSS @1.5s). */
+    setTimeout(() => {
+      cueArmed = true;
+      if (soundOn) sndAttempt();
+    }, REDUCE ? 250 : 1450);
     onScroll();
     window.__tlReady = true;
   }

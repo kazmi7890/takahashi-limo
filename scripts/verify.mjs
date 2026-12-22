@@ -145,6 +145,43 @@ missingVars.length === 0
   ? ok('All CSS custom properties are defined')
   : fail('Undefined CSS custom properties', missingVars.join(', '));
 
+/* Hero WebGL constellation + startup sound wiring */
+const heroJs = await readFile(join(ROOT, 'assets/js/hero-3d.js'), 'utf8');
+html.includes('id="heroGl"') && html.includes('type="module" src="assets/js/hero-3d.js"')
+  ? ok('Hero canvas + Three.js module script wired')
+  : fail('Hero WebGL wiring missing in index.html');
+(await exists('assets/js/hero-3d.js')) ? ok('hero-3d.js present') : fail('hero-3d.js missing');
+(await exists('assets/vendor/three.module.min.js')) ? ok('Three.js vendored locally (no CDN)') : fail('assets/vendor/three.module.min.js missing');
+(await exists('assets/vendor/three.core.js')) ? ok('Three.js core companion vendored') : fail('assets/vendor/three.core.js missing');
+heroJs.includes("from '../vendor/three.module.min.js'")
+  ? ok('hero-3d.js imports the vendored Three.js')
+  : fail('hero-3d.js import path wrong');
+const threeSrc = await readFile(join(ROOT, 'assets/vendor/three.module.min.js'), 'utf8');
+const threeCore = await readFile(join(ROOT, 'assets/vendor/three.core.js'), 'utf8');
+threeSrc.includes('from"./three.core.js"')
+  ? ok('Three.js module resolves the local core file (./three.core.js)')
+  : fail('three.module.min.js does not import ./three.core.js');
+threeCore.includes('export{') && threeCore.includes('WebGLRenderTarget')
+  ? ok('three.core.js is a real ES module with exports')
+  : fail('three.core.js looks invalid');
+heroJs.includes('prefers-reduced-motion') ? ok('3D honours prefers-reduced-motion') : fail('3D reduced-motion guard missing');
+heroJs.includes('IntersectionObserver') ? ok('3D pauses when the hero is offscreen') : fail('3D offscreen pause missing');
+heroJs.includes('webglcontextlost') ? ok('3D handles WebGL context loss') : fail('3D context-loss guard missing');
+css.includes('.hero__gl') ? ok('Hero canvas styled (.hero__gl)') : fail('.hero__gl rule missing');
+css.includes('--hp: 0') && css.includes('var(--hp')
+  ? ok('Scroll progress var --hp wired in CSS')
+  : fail('--hp not wired in styles.css');
+
+/* Startup sound */
+html.includes('id="sndBtn"') ? ok('Sound toggle present in header') : fail('Sound toggle (#sndBtn) missing');
+html.includes('as="audio"') ? ok('Startup sound preloaded') : fail('Audio preload link missing');
+const mp3 = await readFile(join(ROOT, 'assets/audio/escalade-start.mp3'));
+const mp3Ok = (mp3[0] === 0x49 && mp3[1] === 0x44 && mp3[2] === 0x33) ||
+              (mp3[0] === 0xff && (mp3[1] & 0xe0) === 0xe0);
+mp3Ok && mp3.length > 20000
+  ? ok(`Escalade startup sound is a real MP3 (${Math.round(mp3.length / 1024)} KB)`)
+  : fail('Startup sound file missing or not audio', `${mp3.length} bytes`);
+
 const ids = [...html.matchAll(/\sid\s*=\s*"([^"]+)"/g)].map((m) => m[1]);
 const dupes = ids.filter((v, i) => ids.indexOf(v) !== i);
 dupes.length === 0 ? ok('No duplicate id attributes') : fail('Duplicate ids', [...new Set(dupes)].join(', '));
@@ -152,7 +189,7 @@ dupes.length === 0 ? ok('No duplicate id attributes') : fail('Duplicate ids', [.
 /* ── 4 · Local HTTP smoke test ──────────────────────────────────── */
 head('4 · Local HTTP smoke test');
 
-const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.mp3': 'audio/mpeg' };
 const server = createServer(async (req, res) => {
   try {
     let p = decodeURIComponent((req.url || '/').split('?')[0]);
@@ -169,7 +206,7 @@ const server = createServer(async (req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
-for (const route of ['/', '/privacy.html', '/terms.html', '/assets/css/styles.css', '/assets/js/data.js', '/assets/js/main.js', '/assets/img/logo.svg', '/assets/img/favicon.svg']) {
+for (const route of ['/', '/privacy.html', '/terms.html', '/assets/css/styles.css', '/assets/js/data.js', '/assets/js/main.js', '/assets/js/hero-3d.js', '/assets/vendor/three.module.min.js', '/assets/vendor/three.core.js', '/assets/audio/escalade-start.mp3', '/assets/img/logo.svg', '/assets/img/favicon.svg']) {
   const r = await fetch(base + route);
   r.status === 200 ? ok(`200 ${route}`) : fail(`HTTP ${r.status} ${route}`);
 }
@@ -326,6 +363,24 @@ await sleep(550);
 
 $('.cbar') ? ok('Mobile sticky concierge bar present') : fail('Concierge bar missing');
 $$('.cbar a[href^="tel:"]').length === 1 ? ok('Bar CTA is tel:+16198397765') : fail('Bar tel link wrong');
+
+/* Startup sound toggle */
+const sndBtn = $('#sndBtn');
+if (sndBtn) {
+  ok('Sound toggle present in header');
+  sndBtn.getAttribute('aria-pressed') === 'true' ? ok('Sound enabled by default') : fail('Sound default state wrong');
+  sndBtn.click();
+  await sleep(20);
+  sndBtn.getAttribute('aria-pressed') === 'false' ? ok('Sound toggle mutes (aria-pressed=false)') : fail('Sound mute state wrong');
+  sndBtn.click();
+  await sleep(20);
+  sndBtn.getAttribute('aria-pressed') === 'true' ? ok('Sound toggle unmutes (aria-pressed=true)') : fail('Sound unmute state wrong');
+} else {
+  fail('Sound toggle (#sndBtn) missing');
+}
+mainJs.includes('assets/audio/escalade-start.mp3')
+  ? ok('Startup cue wired in main.js')
+  : fail('Startup cue source missing from main.js');
 $$('.hdr__logo-img, .ftr__logo').length === 2 ? ok('SVG logo used in header + footer') : fail('Logo usage count', String($$('.hdr__logo-img, .ftr__logo').length));
 $('.grain') ? ok('Film-grain overlay present') : fail('Grain overlay missing');
 $$('link[rel="icon"]').length === 1 && $('link[rel="icon"]').href.includes('favicon.svg') ? ok('SVG favicon wired') : fail('Favicon missing');
