@@ -167,6 +167,11 @@ threeCore.includes('export{') && threeCore.includes('WebGLRenderTarget')
 heroJs.includes('prefers-reduced-motion') ? ok('3D honours prefers-reduced-motion') : fail('3D reduced-motion guard missing');
 heroJs.includes('IntersectionObserver') ? ok('3D pauses when the hero is offscreen') : fail('3D offscreen pause missing');
 heroJs.includes('webglcontextlost') ? ok('3D handles WebGL context loss') : fail('3D context-loss guard missing');
+!heroJs.includes('LineSegments') && !heroJs.includes('IcosahedronGeometry') && !heroJs.includes('Points(')
+  ? ok('Hero effects are light-only — no wireframe/particle overlay')
+  : fail('Removed line/particle overlay still present in hero-3d.js');
+heroJs.includes('uMouse') ? ok('Cursor-reactive studio light present') : fail('Cursor light shader missing');
+heroJs.includes('SWEEP_CYCLE') ? ok('Bronze studio sweep present') : fail('Light sweep missing');
 css.includes('.hero__gl') ? ok('Hero canvas styled (.hero__gl)') : fail('.hero__gl rule missing');
 css.includes('--hp: 0') && css.includes('var(--hp')
   ? ok('Scroll progress var --hp wired in CSS')
@@ -381,6 +386,7 @@ if (sndBtn) {
 mainJs.includes('assets/audio/escalade-start.mp3')
   ? ok('Startup cue wired in main.js')
   : fail('Startup cue source missing from main.js');
+mainJs.includes('rotateY(') ? ok('3D pointer tilt wired on hero photo') : fail('Hero pointer tilt missing');
 $$('.hdr__logo-img, .ftr__logo').length === 2 ? ok('SVG logo used in header + footer') : fail('Logo usage count', String($$('.hdr__logo-img, .ftr__logo').length));
 $('.grain') ? ok('Film-grain overlay present') : fail('Grain overlay missing');
 $$('link[rel="icon"]').length === 1 && $('link[rel="icon"]').href.includes('favicon.svg') ? ok('SVG favicon wired') : fail('Favicon missing');

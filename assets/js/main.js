@@ -120,7 +120,9 @@
     if (!heroMedia || REDUCE) return;
     const h = window.innerHeight || 800;
     if (y > h * 1.2) return;
-    heroMedia.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(2) + 'px,0)';
+    /* `translate` property — kept separate from `transform`, which
+       carries the pointer tilt below. */
+    heroMedia.style.translate = '0 ' + (y * 0.22).toFixed(2) + 'px';
   }
 
   /* Drives the hero content drift + WebGL dolly (styles.css --hp). */
@@ -131,6 +133,17 @@
     if (hp === lastHp) return;
     lastHp = hp;
     document.documentElement.style.setProperty('--hp', hp.toFixed(3));
+  }
+
+  /* ── Pointer 3D tilt — the Escalade leans with the cursor ────── */
+  if (FINE && !REDUCE && heroMedia) {
+    window.addEventListener('pointermove', (e) => {
+      const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+      const ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+      heroMedia.style.transform =
+        'perspective(1500px) rotateX(' + (-ny * 1.5).toFixed(3) +
+        'deg) rotateY(' + (nx * 2.1).toFixed(3) + 'deg)';
+    }, { passive: true });
   }
 
   /* ── Reveal choreography ──────────────────────────────────────── */

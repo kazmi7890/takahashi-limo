@@ -99,6 +99,7 @@ async function shoot(name) {
       d.textContent = ${JSON.stringify(name)} + ' #' + ${shotNonce} +
         ' | y=' + Math.round(window.scrollY) + ' | href=' + location.host +
         ' | gl=' + (document.documentElement.dataset.gl || '-') +
+        ' | t0=' + (document.documentElement.dataset.glt0 || '-') +
         ' | hp=' + ((getComputedStyle(document.documentElement).getPropertyValue('--hp') || '0').trim()) +
         ' | modalHidden=' + (q ? q.hasAttribute('hidden') : 'gone') +
         ' | modalDisp=' + (q ? getComputedStyle(q).display : 'gone') +
@@ -163,7 +164,13 @@ async function health(label, open) {
 console.log('Desktop 1440×900');
 await setViewport(1440, 900, false);
 await send('Page.navigate', { url: BASE });
-await sleep(4400); /* preloader + hero choreography */
+await sleep(2600); /* curtain just parted — first light pass on the car */
+await shoot('00-hero-sweep.png');
+await sleep(1400); /* reveal complete, sweep mid-crossing */
+await shoot('00b-hero-reveal.png');
+await sleep(2200); /* periodic pass — band over the left/headline area */
+await shoot('00c-hero-light.png');
+await sleep(1600); /* preloader + hero choreography complete */
 await health('page-load');
 await shoot('01-hero.png');
 
