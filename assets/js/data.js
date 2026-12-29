@@ -6,122 +6,8 @@
 
 window.TL_FLEET = [
   {
-    id: 'cadillac-escalade',
-    idx: '01',
-    name: 'Cadillac Escalade',
-    cat: 'exec',
-    catLabel: 'Executive SUV',
-    tag: 'Arrive in style.',
-    img: 'assets/img/cadillac-escalade-exterior-1536.webp',
-    alt: 'Black Cadillac Escalade SUV photographed from the rear three-quarter angle',
-    pax: 'Up to 6 guests',
-    specs: [
-      ['Passengers', 'Up to 6'],
-      ['Luggage', '5 large cases'],
-      ['Class', 'Full-size luxury SUV'],
-      ['Cabin', 'Leather captain’s chairs']
-    ],
-    ideal: ['Executive airport arrivals', 'Corporate road shows', 'VIP city transfers', 'Hotel-to-venue runs'],
-    copy: 'The flagship of the fleet — a commanding Escalade with a quiet cabin, captain’s chairs and room for the carry-on set. Our most requested vehicle for executive arrivals and red-carpet entrances.'
-  },
-  {
-    id: 'mercedes-benz-sedan',
-    idx: '02',
-    name: 'Mercedes-Benz Sedan',
-    cat: 'exec',
-    catLabel: 'Executive Sedan',
-    tag: 'Quiet, composed travel.',
-    img: 'assets/img/mercedes-benz-sedan-exterior-1536.webp',
-    alt: 'White Mercedes-Benz sedan photographed from the front three-quarter angle',
-    pax: 'Up to 3 guests',
-    specs: [
-      ['Passengers', 'Up to 3'],
-      ['Luggage', '3 cases'],
-      ['Class', 'Executive sedan'],
-      ['Cabin', 'Insulated, whisper-quiet']
-    ],
-    ideal: ['Solo business travel', 'Executive point-to-point', 'Board meetings', 'Quiet airport runs'],
-    copy: 'German engineering tuned for the back seat — an insulated cabin, a composed ride and a chauffeur who treats the route as a schedule, not a suggestion.'
-  },
-  {
-    id: 'lincoln-continental',
-    idx: '03',
-    name: 'Lincoln Continental',
-    cat: 'exec',
-    catLabel: 'Executive Sedan',
-    tag: 'Comfort on every mile.',
-    img: 'assets/img/lincoln-continental-exterior-1536.webp',
-    alt: 'Lincoln Continental sedan photographed from the front three-quarter angle',
-    pax: 'Up to 4 guests',
-    specs: [
-      ['Passengers', 'Up to 4'],
-      ['Luggage', '3 cases'],
-      ['Class', 'American luxury sedan'],
-      ['Cabin', '10-way adjustable rear seating']
-    ],
-    ideal: ['Airport transfers', 'Wedding party transport', 'Diplomatic transfers', 'Hourly charter'],
-    copy: 'An American luxury sedan with a supple, isolated ride and a rear seat built for arriving relaxed — equally at home on a wedding timeline or a boardroom schedule.'
-  },
-  {
-    id: 'lincoln-navigator',
-    idx: '04',
-    name: 'Lincoln Navigator',
-    cat: 'exec',
-    catLabel: 'Executive SUV',
-    tag: 'Room for the whole group.',
-    img: 'assets/img/lincoln-navigator-exterior-1536.webp',
-    alt: 'Lincoln Navigator SUV photographed from the front three-quarter angle',
-    pax: 'Up to 7 guests',
-    specs: [
-      ['Passengers', 'Up to 7'],
-      ['Luggage', '6 large cases'],
-      ['Class', 'Full-size luxury SUV'],
-      ['Cabin', 'Three rows, captain’s chairs']
-    ],
-    ideal: ['Family airport runs', 'Small group transfers', 'Golf & leisure days', 'Corporate travel'],
-    copy: 'Three rows of seating and generous luggage space without surrendering the executive feel — the practical choice when the guest list is one size larger than a sedan allows.'
-  },
-  {
-    id: 'cadillac-xts',
-    idx: '05',
-    name: 'Cadillac XTS',
-    cat: 'exec',
-    catLabel: 'Executive Sedan',
-    tag: 'A refined ride across town.',
-    img: 'assets/img/cadillac-xts-exterior-1536.webp',
-    alt: 'Cadillac XTS sedan photographed from the front three-quarter angle',
-    pax: 'Up to 3 guests',
-    specs: [
-      ['Passengers', 'Up to 3'],
-      ['Luggage', '3 cases'],
-      ['Class', 'Full-size luxury sedan'],
-      ['Cabin', 'Formal, softly isolated']
-    ],
-    ideal: ['Corporate travel', 'Point-to-point runs', 'Evening events', 'Hourly by-the-hour'],
-    copy: 'Full-size comfort with formal styling and a smooth, isolated cabin — the composed way to move across town between meetings, dinners and venues.'
-  },
-  {
-    id: 'mercedes-sprinter',
-    idx: '06',
-    name: 'Mercedes Sprinter Van',
-    cat: 'group',
-    catLabel: 'Group & Sprinter',
-    tag: 'Travel together in comfort.',
-    img: 'assets/img/mercedes-sprinter-exterior-1322.webp',
-    alt: 'Black Mercedes-Benz Sprinter van exterior',
-    pax: 'Up to 14 guests',
-    specs: [
-      ['Passengers', 'Up to 14'],
-      ['Luggage', '14 cases'],
-      ['Class', 'High-roof executive van'],
-      ['Cabin', 'Standing height, executive seating']
-    ],
-    ideal: ['Airport groups', 'Corporate crews', 'Wedding shuttles', 'Tour groups'],
-    copy: 'High-roof standing room, executive seating and luggage capacity for the whole party — the vehicle that keeps a group together without splitting across two cars.'
-  },
-  {
     id: 'stretch-limousines',
-    idx: '07',
+    idx: '01',
     name: 'Stretch Limousines',
     cat: 'stretch',
     catLabel: 'Stretch & Party',
@@ -140,7 +26,7 @@ window.TL_FLEET = [
   },
   {
     id: 'party-buses',
-    idx: '08',
+    idx: '02',
     name: 'Party Buses',
     cat: 'stretch',
     catLabel: 'Stretch & Party',
@@ -156,6 +42,120 @@ window.TL_FLEET = [
     ],
     ideal: ['Birthdays', 'Bachelor weekends', 'Concert & game nights', 'Group celebrations'],
     copy: 'Dance floors, premium sound systems and ambient lighting with space for the entire guest list — the celebration starts the moment everyone boards.'
+  },
+  {
+    id: 'cadillac-escalade',
+    idx: '03',
+    name: 'Cadillac Escalade',
+    cat: 'exec',
+    catLabel: 'Executive SUV',
+    tag: 'Arrive in style.',
+    img: 'assets/img/cadillac-escalade-exterior-1536.webp',
+    alt: 'Black Cadillac Escalade SUV photographed from the rear three-quarter angle',
+    pax: 'Up to 6 guests',
+    specs: [
+      ['Passengers', 'Up to 6'],
+      ['Luggage', '5 large cases'],
+      ['Class', 'Full-size luxury SUV'],
+      ['Cabin', 'Leather captain’s chairs']
+    ],
+    ideal: ['Executive airport arrivals', 'Corporate road shows', 'VIP city transfers', 'Hotel-to-venue runs'],
+    copy: 'The flagship of the fleet — a commanding Escalade with a quiet cabin, captain’s chairs and room for the carry-on set. Our most requested vehicle for executive arrivals and red-carpet entrances.'
+  },
+  {
+    id: 'mercedes-benz-sedan',
+    idx: '04',
+    name: 'Mercedes-Benz Sedan',
+    cat: 'exec',
+    catLabel: 'Executive Sedan',
+    tag: 'Quiet, composed travel.',
+    img: 'assets/img/mercedes-benz-sedan-exterior-1536.webp',
+    alt: 'White Mercedes-Benz sedan photographed from the front three-quarter angle',
+    pax: 'Up to 3 guests',
+    specs: [
+      ['Passengers', 'Up to 3'],
+      ['Luggage', '3 cases'],
+      ['Class', 'Executive sedan'],
+      ['Cabin', 'Insulated, whisper-quiet']
+    ],
+    ideal: ['Solo business travel', 'Executive point-to-point', 'Board meetings', 'Quiet airport runs'],
+    copy: 'German engineering tuned for the back seat — an insulated cabin, a composed ride and a chauffeur who treats the route as a schedule, not a suggestion.'
+  },
+  {
+    id: 'lincoln-continental',
+    idx: '05',
+    name: 'Lincoln Continental',
+    cat: 'exec',
+    catLabel: 'Executive Sedan',
+    tag: 'Comfort on every mile.',
+    img: 'assets/img/lincoln-continental-exterior-1536.webp',
+    alt: 'Lincoln Continental sedan photographed from the front three-quarter angle',
+    pax: 'Up to 4 guests',
+    specs: [
+      ['Passengers', 'Up to 4'],
+      ['Luggage', '3 cases'],
+      ['Class', 'American luxury sedan'],
+      ['Cabin', '10-way adjustable rear seating']
+    ],
+    ideal: ['Airport transfers', 'Wedding party transport', 'Diplomatic transfers', 'Hourly charter'],
+    copy: 'An American luxury sedan with a supple, isolated ride and a rear seat built for arriving relaxed — equally at home on a wedding timeline or a boardroom schedule.'
+  },
+  {
+    id: 'lincoln-navigator',
+    idx: '06',
+    name: 'Lincoln Navigator',
+    cat: 'exec',
+    catLabel: 'Executive SUV',
+    tag: 'Room for the whole group.',
+    img: 'assets/img/lincoln-navigator-exterior-1536.webp',
+    alt: 'Lincoln Navigator SUV photographed from the front three-quarter angle',
+    pax: 'Up to 7 guests',
+    specs: [
+      ['Passengers', 'Up to 7'],
+      ['Luggage', '6 large cases'],
+      ['Class', 'Full-size luxury SUV'],
+      ['Cabin', 'Three rows, captain’s chairs']
+    ],
+    ideal: ['Family airport runs', 'Small group transfers', 'Golf & leisure days', 'Corporate travel'],
+    copy: 'Three rows of seating and generous luggage space without surrendering the executive feel — the practical choice when the guest list is one size larger than a sedan allows.'
+  },
+  {
+    id: 'cadillac-xts',
+    idx: '07',
+    name: 'Cadillac XTS',
+    cat: 'exec',
+    catLabel: 'Executive Sedan',
+    tag: 'A refined ride across town.',
+    img: 'assets/img/cadillac-xts-exterior-1536.webp',
+    alt: 'Cadillac XTS sedan photographed from the front three-quarter angle',
+    pax: 'Up to 3 guests',
+    specs: [
+      ['Passengers', 'Up to 3'],
+      ['Luggage', '3 cases'],
+      ['Class', 'Full-size luxury sedan'],
+      ['Cabin', 'Formal, softly isolated']
+    ],
+    ideal: ['Corporate travel', 'Point-to-point runs', 'Evening events', 'Hourly by-the-hour'],
+    copy: 'Full-size comfort with formal styling and a smooth, isolated cabin — the composed way to move across town between meetings, dinners and venues.'
+  },
+  {
+    id: 'mercedes-sprinter',
+    idx: '08',
+    name: 'Mercedes Sprinter Van',
+    cat: 'group',
+    catLabel: 'Group & Sprinter',
+    tag: 'Travel together in comfort.',
+    img: 'assets/img/mercedes-sprinter-exterior-1322.webp',
+    alt: 'Black Mercedes-Benz Sprinter van exterior',
+    pax: 'Up to 14 guests',
+    specs: [
+      ['Passengers', 'Up to 14'],
+      ['Luggage', '14 cases'],
+      ['Class', 'High-roof executive van'],
+      ['Cabin', 'Standing height, executive seating']
+    ],
+    ideal: ['Airport groups', 'Corporate crews', 'Wedding shuttles', 'Tour groups'],
+    copy: 'High-roof standing room, executive seating and luggage capacity for the whole party — the vehicle that keeps a group together without splitting across two cars.'
   },
   {
     id: 'charter-bus',

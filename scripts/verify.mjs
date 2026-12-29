@@ -90,6 +90,9 @@ fleetNames.length === 9
   : fail('9 fleet vehicles in data.js', `found ${fleetNames.length}`);
 ['Cadillac Escalade', 'Mercedes-Benz Sedan', 'Lincoln Continental', 'Lincoln Navigator', 'Cadillac XTS', 'Stretch Limousines', 'Mercedes Sprinter Van', 'Party Buses', 'Charter Bus']
   .forEach((n) => (fleetNames.includes(n) ? ok(`Fleet: ${n}`) : fail(`Fleet missing: ${n}`)));
+fleetNames[0] === 'Stretch Limousines' && fleetNames[1] === 'Party Buses'
+  ? ok('Fleet leads with Stretch Limousines → Party Buses')
+  : fail('Fleet lead order', fleetNames.slice(0, 2).join(' → '));
 
 const cats = [...new Set([...dataJs.matchAll(/cat:\s*'(\w+)'/g)].map((m) => m[1]))];
 ['exec', 'group', 'stretch'].every((c) => cats.includes(c))
@@ -173,6 +176,10 @@ heroJs.includes('webglcontextlost') ? ok('3D handles WebGL context loss') : fail
 heroJs.includes('uMouse') ? ok('Cursor-reactive studio light present') : fail('Cursor light shader missing');
 heroJs.includes('SWEEP_CYCLE') ? ok('Bronze studio sweep present') : fail('Light sweep missing');
 css.includes('.hero__gl') ? ok('Hero canvas styled (.hero__gl)') : fail('.hero__gl rule missing');
+html.includes('hero__slide--lead') && html.includes('assets/img/party-bus-exterior-night-1920.webp')
+  ? ok('Hero leads with the party bus photograph')
+  : fail('Party-bus hero slide missing');
+css.includes('heroFade') ? ok('Hero crossfade slideshow styled') : fail('Hero crossfade keyframes missing');
 css.includes('--hp: 0') && css.includes('var(--hp')
   ? ok('Scroll progress var --hp wired in CSS')
   : fail('--hp not wired in styles.css');
@@ -272,8 +279,8 @@ $$('#fleetGrid .vcard')[0].click();
 await sleep(60);
 const drawer = $('#vehicleDrawer');
 visible(drawer) ? ok('Vehicle drawer opens') : fail('Vehicle drawer did not open');
-$('#drawerTitle') && $('#drawerTitle').textContent.includes('Cadillac Escalade')
-  ? ok('Drawer populated with vehicle details')
+$('#drawerTitle') && $('#drawerTitle').textContent.includes('Stretch Limousines')
+  ? ok('Drawer opens on first card (Stretch Limousines)')
   : fail('Drawer content missing');
 drawer.querySelector('a[href^="tel:"]') ? ok('Drawer has one-tap Call (619) 839-7765') : fail('Drawer call CTA missing');
 const dSpecs = $$('#drawerBody .d-spec').length;
