@@ -17,7 +17,9 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.ico': 'image/x-icon',
   '.json': 'application/json; charset=utf-8',
-  '.woff2': 'font/woff2'
+  '.woff2': 'font/woff2',
+  '.mp3': 'audio/mpeg',
+  '.mp4': 'video/mp4'
 };
 
 createServer(async (req, res) => {
@@ -32,7 +34,33 @@ createServer(async (req, res) => {
     const info = await stat(file).catch(() => null);
     const target = info && info.isDirectory() ? join(file, 'index.html') : file;
     const body = await readFile(target);
-    res.writeHead(200, { 'content-type': MIME[extname(target)] || 'application/octet-stream' });
+    const type = MIME[extname(target)] || 'application/octet-stream';
+    /* Byte-range support (206) — required for <video> seeking to work:
+       Chrome seeks via Range requests; a plain 200 resets playback to 0. */
+    const rm = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (rm) {
+      let start; let end;
+      if (rm[1] === '') {                       /* suffix range: last N bytes */
+        start = Math.max(0, body.length - parseInt(rm[2] || '0', 10));
+        end = body.length - 1;
+      } else {
+        start = parseInt(rm[1], 10);
+        end = rm[2] === '' ? body.length - 1 : Math.min(parseInt(rm[2], 10), body.length - 1);
+      }
+      if (Number.isNaN(start) || start >= body.length || start > end) {
+        res.writeHead(416, { 'content-range': `bytes */${body.length}` }).end();
+        return;
+      }
+      res.writeHead(206, {
+        'content-type': type,
+        'accept-ranges': 'bytes',
+        'content-range': `bytes ${start}-${end}/${body.length}`,
+        'content-length': end - start + 1
+      });
+      res.end(body.subarray(start, end + 1));
+      return;
+    }
+    res.writeHead(200, { 'content-type': type, 'accept-ranges': 'bytes' });
     res.end(body);
   } catch {
     res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('Not found');

@@ -133,6 +133,55 @@
     if (hp === lastHp) return;
     lastHp = hp;
     document.documentElement.style.setProperty('--hp', hp.toFixed(3));
+    syncHeroVideo(hp);
+  }
+
+  /* ── Hero video (Google Flow party bus) ────────────────────────
+     Fades in once buffered and loops on its own at the top of the
+     page. The moment you scroll, it pauses and is scrubbed frame by
+     frame with scroll progress — back at the top it resumes. */
+  const heroVid = $('.hero__vid');
+  let vidOwned = false;
+  let vidTarget = null;   /* last seek we asked for (don't trust read-back) */
+
+  if (heroVid) {
+    if (REDUCE) {
+      heroVid.removeAttribute('autoplay');
+      heroVid.style.display = 'none';
+      try { heroVid.pause(); } catch (e) { /* noop */ }
+    } else {
+      const vidReady = () => heroVid.classList.add('is-on');
+      if (heroVid.readyState >= 2) vidReady();
+      heroVid.addEventListener('canplay', vidReady, { once: true });
+      heroVid.addEventListener('playing', vidReady);
+    }
+  }
+
+  function syncHeroVideo(hp) {
+    /* jsdom: duration is NaN/0 → bail before touching media APIs at all.
+       The seek itself is safe to issue while buffering (the browser queues
+       it); only play()/pause() need real data behind them. */
+    if (!heroVid || REDUCE || !heroVid.duration) return;
+    if (hp > 0.02) {
+      if (!vidOwned) {
+        vidOwned = true;
+        if (heroVid.readyState >= 2) {
+          try { heroVid.pause(); } catch (e) { /* noop */ }
+        }
+      }
+      const t = hp * (heroVid.duration - 0.05);
+      if (vidTarget === null || Math.abs(vidTarget - t) > 0.05) {
+        vidTarget = t;
+        try { heroVid.currentTime = t; } catch (e) { /* noop */ }
+      }
+    } else if (vidOwned) {
+      vidOwned = false;
+      vidTarget = null;
+      if (heroVid.readyState >= 2) {
+        const p = heroVid.play();
+        if (p && p.catch) p.catch(() => {});
+      }
+    }
   }
 
   /* ── Pointer 3D tilt — the Escalade leans with the cursor ────── */

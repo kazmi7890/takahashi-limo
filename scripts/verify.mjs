@@ -180,6 +180,10 @@ html.includes('hero__slide--lead') && html.includes('assets/img/party-bus-exteri
   ? ok('Hero leads with the party bus photograph')
   : fail('Party-bus hero slide missing');
 css.includes('heroFade') ? ok('Hero crossfade slideshow styled') : fail('Hero crossfade keyframes missing');
+html.includes('class="hero__vid"') && html.includes('assets/video/party-bus-hero.mp4')
+  ? ok('Hero party-bus video wired')
+  : fail('Hero video element/source missing');
+css.includes('.hero__vid') ? ok('Hero video styled (.hero__vid)') : fail('.hero__vid rule missing');
 css.includes('--hp: 0') && css.includes('var(--hp')
   ? ok('Scroll progress var --hp wired in CSS')
   : fail('--hp not wired in styles.css');
@@ -193,6 +197,10 @@ const mp3Ok = (mp3[0] === 0x49 && mp3[1] === 0x44 && mp3[2] === 0x33) ||
 mp3Ok && mp3.length > 20000
   ? ok(`Escalade startup sound is a real MP3 (${Math.round(mp3.length / 1024)} KB)`)
   : fail('Startup sound file missing or not audio', `${mp3.length} bytes`);
+const mp4 = await readFile(join(ROOT, 'assets/video/party-bus-hero.mp4'));
+mp4.length > 500000 && mp4.length < 8 * 1024 * 1024 && mp4.slice(4, 8).toString('latin1') === 'ftyp'
+  ? ok(`Hero party-bus video is a real MP4 (${(mp4.length / 1048576).toFixed(1)} MB)`)
+  : fail('Hero video missing or over size budget', `${mp4.length} bytes`);
 
 const ids = [...html.matchAll(/\sid\s*=\s*"([^"]+)"/g)].map((m) => m[1]);
 const dupes = ids.filter((v, i) => ids.indexOf(v) !== i);
@@ -201,7 +209,7 @@ dupes.length === 0 ? ok('No duplicate id attributes') : fail('Duplicate ids', [.
 /* ── 4 · Local HTTP smoke test ──────────────────────────────────── */
 head('4 · Local HTTP smoke test');
 
-const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.mp3': 'audio/mpeg' };
+const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4' };
 const server = createServer(async (req, res) => {
   try {
     let p = decodeURIComponent((req.url || '/').split('?')[0]);
@@ -218,7 +226,7 @@ const server = createServer(async (req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
-for (const route of ['/', '/privacy.html', '/terms.html', '/assets/css/styles.css', '/assets/js/data.js', '/assets/js/main.js', '/assets/js/hero-3d.js', '/assets/vendor/three.module.min.js', '/assets/vendor/three.core.js', '/assets/audio/escalade-start.mp3', '/assets/img/logo.svg', '/assets/img/favicon.svg']) {
+for (const route of ['/', '/privacy.html', '/terms.html', '/assets/css/styles.css', '/assets/js/data.js', '/assets/js/main.js', '/assets/js/hero-3d.js', '/assets/vendor/three.module.min.js', '/assets/vendor/three.core.js', '/assets/audio/escalade-start.mp3', '/assets/video/party-bus-hero.mp4', '/assets/img/logo.svg', '/assets/img/favicon.svg']) {
   const r = await fetch(base + route);
   r.status === 200 ? ok(`200 ${route}`) : fail(`HTTP ${r.status} ${route}`);
 }
@@ -394,6 +402,12 @@ mainJs.includes('assets/audio/escalade-start.mp3')
   ? ok('Startup cue wired in main.js')
   : fail('Startup cue source missing from main.js');
 mainJs.includes('rotateY(') ? ok('3D pointer tilt wired on hero photo') : fail('Hero pointer tilt missing');
+mainJs.includes('syncHeroVideo') && mainJs.includes('currentTime')
+  ? ok('Scroll-scrub wiring present in main.js')
+  : fail('Video scroll-scrub wiring missing');
+mainJs.includes("heroVid.style.display = 'none'")
+  ? ok('Hero video hidden under reduced-motion')
+  : fail('Reduced-motion video guard missing');
 $$('.hdr__logo-img, .ftr__logo').length === 2 ? ok('SVG logo used in header + footer') : fail('Logo usage count', String($$('.hdr__logo-img, .ftr__logo').length));
 $('.grain') ? ok('Film-grain overlay present') : fail('Grain overlay missing');
 $$('link[rel="icon"]').length === 1 && $('link[rel="icon"]').href.includes('favicon.svg') ? ok('SVG favicon wired') : fail('Favicon missing');

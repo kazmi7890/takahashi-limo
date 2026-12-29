@@ -103,6 +103,7 @@ async function shoot(name) {
         ' | hp=' + ((getComputedStyle(document.documentElement).getPropertyValue('--hp') || '0').trim()) +
         ' | modalHidden=' + (q ? q.hasAttribute('hidden') : 'gone') +
         ' | modalDisp=' + (q ? getComputedStyle(q).display : 'gone') +
+        ' | vid=' + (function () { var v = document.querySelector('.hero__vid'); return v ? (v.readyState + '/' + (v.paused ? 'p' : 'r') + '/' + v.currentTime.toFixed(1)) : '-'; })() +
         ' | t=' + Math.round(performance.now());
       return true;
     })()`,
@@ -180,6 +181,13 @@ const glState = await send('Runtime.evaluate', {
 });
 console.log('  WebGL: ' + glState.result.value + (glState.result.value === 'ok' ? ' ✓' : ' ✗'));
 if (glState.result.value !== 'ok') process.exitCode = 1;
+const vidState = await send('Runtime.evaluate', {
+  expression: `(function(){var v=document.querySelector('.hero__vid');return v?(v.readyState+'|'+(v.paused?'paused':'playing')+'|'+(v.classList.contains('is-on')?'on':'off')):'absent';})()`,
+  returnByValue: true
+});
+const vidOk = /^[2-9]\|playing\|on$/.test(vidState.result.value);
+console.log('  Video: ' + vidState.result.value + (vidOk ? ' ✓' : ' ✗'));
+if (!vidOk) process.exitCode = 1;
 await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1080, y: 300, button: 'none', buttons: 0 });
 await sleep(1000);
 await shoot('01b-hero-parallax.png');
@@ -189,6 +197,20 @@ await shoot('01c-hero-parallax-b.png');
 await send('Runtime.evaluate', { expression: `window.scrollTo(0, Math.round(window.innerHeight * 0.55))` });
 await sleep(1200);
 await shoot('01d-hero-scroll.png');
+/* Scroll-scrub contract: hero scrolled → video paused at hp × duration */
+const sc = await send('Runtime.evaluate', {
+  expression: `(function(){var v=document.querySelector('.hero__vid');var hp=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hp'))||0;if(!v||v.readyState<2||!v.duration)return JSON.stringify({skip:true});return JSON.stringify({hp:hp,paused:v.paused,ct:v.currentTime,exp:hp*(v.duration-0.05)});})()`,
+  returnByValue: true
+});
+const sv = JSON.parse(sc.result.value);
+if (sv.skip) {
+  console.log('  Scrub: ✗ video not ready');
+  process.exitCode = 1;
+} else {
+  const scrubOk = sv.paused && sv.hp > 0.3 && Math.abs(sv.ct - sv.exp) < 0.6;
+  console.log('  Scrub: ' + (scrubOk ? '✓' : '✗') + ' hp=' + sv.hp.toFixed(2) + ' t=' + sv.ct.toFixed(2) + 's (want ' + sv.exp.toFixed(2) + 's)');
+  if (!scrubOk) process.exitCode = 1;
+}
 await send('Runtime.evaluate', { expression: `window.scrollTo(0, 0)` });
 await sleep(800);
 
