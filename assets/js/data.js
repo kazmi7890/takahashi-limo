@@ -179,24 +179,30 @@ window.TL_FLEET = [
 ];
 
 window.TL_GALLERY = [
-  { img: 'assets/img/cadillac-escalade-exterior-1536.webp', cat: 'exterior', cap: 'Cadillac Escalade — exterior', alt: 'Black Cadillac Escalade SUV photographed from the rear three-quarter angle' },
-  { img: 'assets/img/mercedes-sprinter-exterior-1322.webp', cat: 'exterior', cap: 'Mercedes-Benz Sprinter — exterior', alt: 'Black Mercedes-Benz Sprinter van exterior' },
-  { img: 'assets/img/stretch-limousine-dusk-1024.webp', cat: 'exterior', cap: 'Stretch Limousine — dusk', alt: 'White stretch limousine photographed at dusk' },
-  { img: 'assets/img/party-bus-exterior-night-1920.webp', cat: 'exterior', cap: 'Party Bus — night exterior', alt: 'White party bus exterior at night with interior lights on' },
-  { img: 'assets/img/mercedes-benz-sedan-exterior-1536.webp', cat: 'exterior', cap: 'Mercedes-Benz Sedan — exterior', alt: 'White Mercedes-Benz sedan photographed from the front three-quarter angle' },
-  { img: 'assets/img/charter-bus-exterior-1536.webp', cat: 'exterior', cap: 'Charter Bus — exterior', alt: 'Charter bus photographed from the side' },
-  { img: 'assets/img/stretch-suv-daylight-1242.webp', cat: 'exterior', cap: 'Stretch SUV — daylight', alt: 'White stretch SUV limousine in daylight' },
+  /* Real photography — exteriors */
+  { img: 'assets/img/hummer-stretch-limo-dusk-1200.webp', cat: 'exterior', cap: 'Stretch Hummer — dusk', alt: 'White Hummer stretch limousine photographed at dusk with blue underglow' },
+  { img: 'assets/img/group-with-stretch-limo-night-1080.webp', cat: 'exterior', cap: 'Night out — stretch limo', alt: 'Group of guests posing beside a white stretch limousine at night' },
 
-  { img: 'assets/img/blue-white-lounge-interior-1284.webp', cat: 'interior', cap: 'Executive lounge — blue & white', alt: 'Wide blue and white lit lounge interior' },
-  { img: 'assets/img/purple-cyan-lounge-cabin-1920.webp', cat: 'interior', cap: 'Lounge cabin — violet hour', alt: 'Wide purple and cyan lit lounge cabin interior' },
-  { img: 'assets/img/green-lit-rear-seats-wide-1242.webp', cat: 'interior', cap: 'Rear cabin — ambient green', alt: 'Wide view of green-lit rear seats' },
+  /* Real photography — interiors */
+  { img: 'assets/img/party-bus-executive-group-720.webp', cat: 'interior', cap: 'Party bus — executive group', alt: 'Group in suits seated inside a blue-lit party bus' },
+  { img: 'assets/img/violet-lounge-guests-900.webp', cat: 'interior', cap: 'Violet lounge — guests', alt: 'Two guests seated in a violet-lit limousine lounge' },
+  { img: 'assets/img/red-lit-limo-cabin-736.webp', cat: 'interior', cap: 'Red-lit cabin', alt: 'Guests inside a red-lit stretch limousine cabin' },
   { img: 'assets/img/illuminated-limo-guests-1080.webp', cat: 'interior', cap: 'Illuminated limousine cabin', alt: 'Guests inside an illuminated limousine cabin' },
+  { img: 'assets/img/limo-neon-tour-poster-720.webp', video: 'assets/video/limo-neon-tour.mp4', cat: 'interior', cap: 'Neon cabin tour — video', alt: 'Video walkthrough of a green neon-lit stretch limousine interior' },
 
+  /* Real photography — celebrations */
+  { img: 'assets/img/stretch-limo-champagne-guests-850.webp', cat: 'celebration', cap: 'Champagne — stretch limo', alt: 'Guests with champagne inside a stretch limousine' },
+  { img: 'assets/img/party-bus-champagne-guests-900.webp', cat: 'celebration', cap: 'Champagne — party bus', alt: 'Guests raising champagne flutes inside a party bus' },
+  { img: 'assets/img/night-out-cabin-city-lights-1200.webp', cat: 'celebration', cap: 'Night out — city lights', alt: 'Group of guests inside a limousine with city lights through the window' },
   { img: 'assets/img/group-celebration-red-blue-cabin-1024.webp', cat: 'celebration', cap: 'Celebration cabin — red & blue', alt: 'Group celebrating in a red and blue lit cabin' },
   { img: 'assets/img/celebration-cabin-group-01-1200.webp', cat: 'celebration', cap: 'Guests on board', alt: 'Guests celebrating together inside an illuminated party cabin' },
   { img: 'assets/img/wedding-group-green-cabin-1200.webp', cat: 'celebration', cap: 'Wedding party — green cabin', alt: 'Group seated together in a green-lit vehicle cabin' },
   { img: 'assets/img/group-red-circular-cabin-1200.webp', cat: 'celebration', cap: 'Circular cabin — red', alt: 'Group of guests inside a red-lit circular-ceiling cabin' },
   { img: 'assets/img/guests-blue-lit-cabin-01-1200.webp', cat: 'celebration', cap: 'Blue-lit cabin — one', alt: 'Guests seated in a blue-lit party cabin' },
   { img: 'assets/img/guests-blue-lit-cabin-02-1200.webp', cat: 'celebration', cap: 'Blue-lit cabin — two', alt: 'Guests seated together in a blue-lit cabin' },
-  { img: 'assets/img/group-with-white-stretch-limo-1200.webp', cat: 'celebration', cap: 'Group with stretch limousine', alt: 'Group posing beside a white stretch limousine' }
+  { img: 'assets/img/group-with-white-stretch-limo-1200.webp', cat: 'celebration', cap: 'Group with stretch limousine', alt: 'Group posing beside a white stretch limousine' },
+  { img: 'assets/img/guests-sunglasses-cabin-736.webp', cat: 'celebration', cap: 'Dark cabin — sunglasses', alt: 'Two guests wearing sunglasses inside a dark limousine cabin' },
+  { img: 'assets/img/party-bus-lounge-guests-736.webp', cat: 'celebration', cap: 'Party bus lounge', alt: 'Guests inside a blue and purple lit party bus' },
+  { img: 'assets/img/pink-lit-party-bus-guests-736.webp', cat: 'celebration', cap: 'Pink-lit party bus', alt: 'Guests dancing inside a pink-lit party bus' },
+  { img: 'assets/img/red-limo-celebration-guests-1200.webp', cat: 'celebration', cap: 'Red limo — celebration', alt: 'Guests celebrating inside a red-lit stretch limousine' }
 ];

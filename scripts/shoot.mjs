@@ -263,6 +263,17 @@ await go(await offset('#gallery'));
 await send('Runtime.evaluate', { expression: `document.querySelectorAll('#galGrid .gitem')[7].click();` });
 await sleep(1000);
 await shoot('13-lightbox.png');
+/* Gallery video lightbox — opens, buffers, plays (muted fallback) */
+await send('Runtime.evaluate', { expression: `document.querySelector('#galGrid .gitem[data-type="video"]').click();` });
+await sleep(1800);
+await shoot('13b-lightbox-video.png');
+const lbv = await send('Runtime.evaluate', {
+  expression: `(function(){var v=document.getElementById('lbVid');return v?(v.readyState+'|'+(v.paused?'paused':'playing')+'|'+(v.hidden?'hidden':'shown')):'absent';})()`,
+  returnByValue: true
+});
+const lbvOk = /^[2-9]\|playing\|shown$/.test(lbv.result.value);
+console.log('  Lightbox video: ' + lbv.result.value + (lbvOk ? ' ✓' : ' ✗'));
+if (!lbvOk) process.exitCode = 1;
 await send('Runtime.evaluate', { expression: `document.querySelector('#lbClose').click();` });
 await sleep(700);
 

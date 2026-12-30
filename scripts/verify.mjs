@@ -226,7 +226,7 @@ const server = createServer(async (req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
-for (const route of ['/', '/privacy.html', '/terms.html', '/assets/css/styles.css', '/assets/js/data.js', '/assets/js/main.js', '/assets/js/hero-3d.js', '/assets/vendor/three.module.min.js', '/assets/vendor/three.core.js', '/assets/audio/escalade-start.mp3', '/assets/video/party-bus-hero.mp4', '/assets/img/logo.svg', '/assets/img/favicon.svg']) {
+for (const route of ['/', '/privacy.html', '/terms.html', '/assets/css/styles.css', '/assets/js/data.js', '/assets/js/main.js', '/assets/js/hero-3d.js', '/assets/vendor/three.module.min.js', '/assets/vendor/three.core.js', '/assets/audio/escalade-start.mp3', '/assets/video/party-bus-hero.mp4', '/assets/video/limo-neon-tour.mp4', '/assets/img/logo.svg', '/assets/img/favicon.svg']) {
   const r = await fetch(base + route);
   r.status === 200 ? ok(`200 ${route}`) : fail(`HTTP ${r.status} ${route}`);
 }
@@ -350,14 +350,25 @@ await sleep(550);
 
 /* Gallery + lightbox */
 const gitems = $$('#galGrid .gitem');
-gitems.length === 18 ? ok('Gallery renders 18 curated photos') : fail('Gallery item count', String(gitems.length));
+gitems.length === 21 ? ok('Gallery renders 21 real photos & videos') : fail('Gallery item count', String(gitems.length));
+const galSection = dataJs.slice(dataJs.indexOf('TL_GALLERY'));
+const fleetLeak = ['cadillac-escalade-exterior', 'mercedes-sprinter-exterior', 'stretch-limousine-dusk', 'party-bus-exterior-night', 'mercedes-benz-sedan-exterior', 'charter-bus-exterior', 'stretch-suv-daylight', 'purple-cyan-lounge-cabin', 'green-lit-rear-seats'].filter((n) => galSection.includes(n));
+fleetLeak.length === 0 ? ok('Gallery free of fleet images & CGI cabins') : fail('Fleet/CGI images still in gallery', fleetLeak.join(', '));
 $$('[data-gal-filter]')[2].click();
 await sleep(30);
 const gShown = gitems.filter((i) => !i.hidden);
-gShown.length === 4 ? ok('Gallery “Interiors” → 4 photos') : fail('Gallery interior filter', String(gShown.length));
+gShown.length === 5 ? ok('Gallery “Interiors” → 5 items') : fail('Gallery interior filter', String(gShown.length));
 $$('[data-gal-filter]')[0].click();
 await sleep(30);
-gitems.filter((i) => !i.hidden).length === 18 ? ok('Gallery “All” → 18 photos') : fail('Gallery all filter');
+gitems.filter((i) => !i.hidden).length === 21 ? ok('Gallery “All” → 21 items') : fail('Gallery all filter');
+const gVids = gitems.filter((i) => i.dataset.type === 'video');
+gVids.length === 1 ? ok('Gallery includes 1 video item') : fail('Gallery video items', String(gVids.length));
+html.includes('id="lbVid"') ? ok('Lightbox video element present') : fail('#lbVid missing from lightbox');
+dataJs.includes("video: 'assets/video/limo-neon-tour.mp4'") ? ok('Gallery video wired in data.js') : fail('Gallery video entry missing');
+const gmp4 = await readFile(join(ROOT, 'assets/video/limo-neon-tour.mp4'));
+gmp4.length > 300000 && gmp4.length < 8 * 1024 * 1024 && gmp4.slice(4, 8).toString('latin1') === 'ftyp'
+  ? ok(`Gallery video is a real MP4 (${(gmp4.length / 1048576).toFixed(1)} MB)`)
+  : fail('Gallery video missing or over size budget', `${gmp4.length} bytes`);
 
 gitems[0].click();
 await sleep(60);

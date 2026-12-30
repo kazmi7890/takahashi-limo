@@ -429,15 +429,24 @@
   let lbIndex = 0;
 
   function galItem(g, i) {
+    const isVid = !!g.video;
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'gitem';
     b.dataset.cat = g.cat;
+    b.dataset.type = isVid ? 'video' : 'photo';
+    if (isVid) {
+      b.dataset.src = g.video;
+      b.dataset.poster = g.img;
+    }
     b.setAttribute('data-reveal', '');
     b.style.setProperty('--d', (i % 3) * 0.07 + 's');
-    b.setAttribute('aria-label', 'Open photo: ' + g.cap);
+    b.setAttribute('aria-label', (isVid ? 'Play video: ' : 'Open photo: ') + g.cap);
     b.innerHTML =
       '<img src="' + g.img + '" alt="' + g.alt + '" loading="lazy" decoding="async">' +
+      (isVid
+        ? '<span class="gitem__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.4v13.2L19 12z"/></svg></span>'
+        : '') +
       '<span class="gitem__cap">' + g.cap + '</span>';
     b.addEventListener('click', () => openLightbox(b));
     return b;
@@ -468,16 +477,51 @@
 
   const lightbox = $('#lightbox');
   const lbImg = $('#lbImg');
+  const lbVid = $('#lbVid');
   const lbCap = $('#lbCap');
   let lbReturn = null;
 
   function lbSync() {
     const g = lbList[lbIndex];
     if (!g || !lbImg) return;
-    const img = $('img', g);
-    lbImg.src = img ? img.getAttribute('src') : '';
-    lbImg.alt = img ? img.getAttribute('alt') : '';
-    if (lbCap) lbCap.textContent = g.dataset.cat ? (g.querySelector('.gitem__cap') || {}).textContent || '' : '';
+    const cap = (g.querySelector('.gitem__cap') || {}).textContent || '';
+    if (g.dataset.type === 'video' && lbVid) {
+      lbImg.hidden = true;
+      lbVid.hidden = false;
+      const src = g.dataset.src;
+      if (src && lbVid.getAttribute('src') !== src) {
+        lbVid.setAttribute('src', src);
+        lbVid.poster = g.dataset.poster || '';
+      }
+      if (!REDUCE) {
+        const tryPlay = () => {
+          if (lbVid.hidden) return; /* stepped away while it was loading */
+          lbVid.muted = false;
+          const p = lbVid.play();
+          if (p && p.catch) p.catch(() => {
+            lbVid.muted = true;     /* autoplay-policy fallback (synthetic clicks) */
+            const q = lbVid.play();
+            if (q && q.catch) q.catch(() => {});
+          });
+        };
+        if (lbVid.readyState >= 2) tryPlay();
+        else lbVid.addEventListener('loadeddata', tryPlay, { once: true });
+      }
+    } else {
+      if (lbVid) {
+        lbVid.hidden = true;
+        if (lbVid.readyState >= 2) { try { lbVid.pause(); } catch (e) { /* noop */ } }
+        if (lbVid.getAttribute('src')) {
+          lbVid.removeAttribute('src');
+          if (lbVid.readyState > 0) { try { lbVid.load(); } catch (e) { /* noop */ } }
+        }
+      }
+      const img = $('img', g);
+      lbImg.hidden = false;
+      lbImg.src = img ? img.getAttribute('src') : '';
+      lbImg.alt = img ? img.getAttribute('alt') : '';
+    }
+    if (lbCap) lbCap.textContent = cap;
   }
 
   function openLightbox(btn) {
@@ -490,6 +534,7 @@
   }
   function closeLightbox() {
     if (!lightbox) return;
+    if (lbVid && lbVid.readyState >= 2) { try { lbVid.pause(); } catch (e) { /* noop */ } }
     closeLayer(lightbox, { exit: 400, returnFocus: lbReturn });
   }
   function lbStep(d) {
